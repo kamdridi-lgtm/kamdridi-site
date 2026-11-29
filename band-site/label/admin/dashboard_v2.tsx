@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { LabelApplication } from "@/lib/label-storage";
 import { LabelAdminDashboard } from "@/label/admin/dashboard";
 import { MediaWidget } from "@/components/label/admin/media-widget";
+import { TrafficWidget } from "@/components/label/admin/traffic-widget";
 
 type Overview = {
   signedArtists: number;
@@ -88,6 +89,8 @@ export function LabelAdminDashboardV2() {
           <a href="/label/admin/live-comms" className="label-action border-red-500/50 text-red-500">Live Comms</a>
         </div>
       </section>
+
+      <TrafficWidget />
 
       <section className="grid gap-6 lg:grid-cols-3">
         <MediaWidget />
