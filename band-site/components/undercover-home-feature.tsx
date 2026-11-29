@@ -18,7 +18,7 @@ type CatalogProduct = {
 };
 
 const tracks = [
-  { title: "Never Gonna Say Goodbye", artist: "Europe", slug: "never-gonna-say-goodbye", art: "embedded-84ac84f87378ebe4508ce958.webp", mp3: "europe.mp3" },
+  { title: "Never Gonna Say Goodbye", artist: "Europe", slug: "never-gonna-say-goodbye", art: "embedded-6c76cda1bf9823d541ab8e93.webp", mp3: "europe.mp3" },
   { title: "Deep Cuts the Night", artist: "Bon Jovi", slug: "deep-cuts-the-night", art: "embedded-fed384c761ee29f5c4ef98f4.webp", mp3: "bon-jovi.mp3" },
   { title: "Heat Street", artist: "Def Leppard", slug: "heat-street", art: "embedded-7240c2fc8424074ba0d51f25.webp", mp3: "def-leppard.mp3" },
   { title: "Only a Man", artist: "Warrant", slug: "only-a-man", art: "embedded-d0b098b749f252e46113800f.webp", mp3: "warrant.mp3" },
@@ -151,7 +151,7 @@ export function UndercoverHomeTrackShowcase() {
             return (
               <article key={track.slug} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#986b2c]/70 bg-[linear-gradient(160deg,#150e09,#050404_65%)] p-2.5 shadow-[0_14px_35px_rgba(0,0,0,0.38)] sm:p-3">
                 <div className="relative aspect-square overflow-hidden rounded border border-[#a47a48]/25 bg-[#100b0d]">
-                  <Image src={"/undercover/assets/" + track.art} alt={track.title + " artwork"} fill unoptimized sizes="(max-width:640px) 45vw, (max-width:1024px) 30vw, 16vw" className="object-cover" />
+                  <Image src={"/undercover/assets/" + track.art} alt={track.title + " artwork"} fill unoptimized sizes="(max-width:640px) 45vw, (max-width:1024px) 30vw, 16vw" className={track.slug === "never-gonna-say-goodbye" ? "object-contain" : "object-cover"} />
                   <span className="absolute right-1.5 top-1.5 rounded bg-black/70 px-1.5 py-1 text-[9px] font-bold text-[#e7ba75]">{String(index + 1).padStart(2, "0")}</span>
                   {track.mp3 ? (
                     <button type="button" aria-label={(playing === track.slug ? "Pause " : "Play ") + track.title} onClick={() => togglePlay(track.slug, track.mp3!)} className="absolute bottom-2 left-2 grid h-9 w-9 place-items-center rounded-full border border-[#e9b450] bg-black/90 text-[#f4bd55] transition hover:bg-[#e7b75a] hover:text-black">
