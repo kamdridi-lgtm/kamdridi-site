@@ -124,6 +124,31 @@ function formatCurrency(value: number) {
   }).format(value);
 }
 
+function RecommendationThumbnail({ src }: { src?: string }) {
+  const [loadMode, setLoadMode] = useState<"optimized" | "original" | "placeholder">(
+    !src ? "placeholder" : src.startsWith("/") ? "optimized" : "original"
+  );
+
+  return (
+    <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded bg-black/60">
+      {src && loadMode !== "placeholder" ? (
+        <Image
+          key={loadMode}
+          src={src}
+          alt=""
+          width={44}
+          height={44}
+          unoptimized={loadMode === "original"}
+          onError={() => setLoadMode(loadMode === "optimized" ? "original" : "placeholder")}
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <Package className="h-5 w-5 text-stone-400" strokeWidth={1.5} />
+      )}
+    </span>
+  );
+}
+
 export function Storefront({ checkoutEnabled }: { checkoutEnabled: boolean }) {
   const searchParams = useSearchParams();
   const { addToCart, clearCart, setCartOpen } = useApp();
@@ -380,9 +405,7 @@ export function Storefront({ checkoutEnabled }: { checkoutEnabled: boolean }) {
                       href={`#${encodeURIComponent(other.id)}`}
                       className="flex min-w-0 items-center gap-3 rounded-lg p-1 text-sm text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-[#f4c66a]"
                     >
-                      <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded bg-black/60">
-                        <Image src={other.images[0]} alt="" fill sizes="44px" className="object-cover" />
-                      </span>
+                      <RecommendationThumbnail key={other.images[0]} src={other.images[0]} />
                       <span className="min-w-0">
                         <span className="block leading-snug">{other.name}</span>
                         <span className="text-xs text-stone-400">{formatCurrency(other.priceCents / 100)}</span>
