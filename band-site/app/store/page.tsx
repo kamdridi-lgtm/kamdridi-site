@@ -55,11 +55,11 @@ export default function StorePage() {
                   Shop the drop
                 </h1>
                 <p className="mt-5 max-w-2xl text-base leading-8 text-stone-300">
-                  Best sellers first, prices visible, variants clear, and the cart always one click away.
-                  Start with the logo tee, Echoes crest tee, or Signal Target capsule.
+                  Discover official apparel, collector editions and made-to-order merch.
+                  Explore the Gold Logo Tee, Echoes Crest design and Signal Target Tee.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <CTAButton href="#featured">Shop Best Sellers</CTAButton>
+                  <CTAButton href="#featured">Shop Featured Merch</CTAButton>
                   <CTAButton href="#collector-artifact-pack" tone="secondary">
                     Collector Bundle
                   </CTAButton>
@@ -80,26 +80,30 @@ export default function StorePage() {
                 {
                   title: "Gold Logo Tee",
                   price: "Made to order",
-                  image: "/store/merch/gold-logo-tee-glow.png",
-                  href: "#kamdridi-gold-logo-tee"
+                  image: "/store/merch/catalog/printify-6a9f3ee720baf6334b00cedd.webp",
+                  href: "#printify-6a9f3ee720baf6334b00cedd",
+                  action: "Choose variant"
                 },
                 {
                   title: "Echoes Crest Tee",
-                  price: "Made to order",
+                  price: "Design preview",
                   image: "/store/merch/echoes-crest-tee-duo.png",
-                  href: "#echoes-unearthed-crest-tee"
+                  href: "#echoes-unearthed-crest-tee",
+                  action: "View details"
                 },
                 {
-                  title: "Signal Target",
+                  title: "Signal Target Tee",
                   price: "Made to order",
-                  image: "/store/merch/signal-target-collection.png",
-                  href: "#signal-target-tee-collection"
+                  image: "/store/merch/signal-target-tee-front-back.webp",
+                  href: "#printify-6a9f4be42198071f540cee93",
+                  action: "Choose variant"
                 },
                 {
                   title: "Boxed Keychain",
                   price: "Coming soon",
                   image: null,
-                  href: "#kamdridi-logo-keychain"
+                  href: "#kamdridi-logo-keychain",
+                  action: "Supplier approval required"
                 }
               ].map((item) => (
                 <a
@@ -117,12 +121,12 @@ export default function StorePage() {
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.05),rgba(0,0,0,0.78))]" />
                   <div className="absolute inset-x-0 bottom-0 p-4">
                     <p className={`text-[10px] uppercase tracking-[0.28em] ${item.title === "Boxed Keychain" ? "text-red-300" : "text-[#f4c66a]"}`}>
-                      {item.title === "Boxed Keychain" ? "Proof pending" : "Best Seller"}
+                      {item.title === "Boxed Keychain" ? "Proof pending" : "Featured"}
                     </p>
                     <h2 className="mt-2 text-xl text-white">{item.title}</h2>
                     <p className={`mt-2 text-lg ${item.title === "Boxed Keychain" ? "text-red-300" : "text-[#f4c66a]"}`}>{item.price}</p>
                     <p className="mt-3 text-[10px] uppercase tracking-[0.24em] text-stone-400">
-                      {item.title === "Boxed Keychain" ? "Supplier approval required" : "Choose variant"}
+                      {item.action}
                     </p>
                   </div>
                 </a>

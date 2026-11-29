@@ -443,7 +443,7 @@ export function Storefront({ checkoutEnabled }: { checkoutEnabled: boolean }) {
   const otherProducts = filteredProducts.filter(p => !groupedIds.has(p.id));
 
   return (
-    <div className="grid gap-16">
+    <div id="featured" className="grid scroll-mt-36 gap-16">
       {catalogState === "loading" && <p role="status" className="text-center text-stone-300">Loading official merchandise…</p>}
       {catalogState === "error" && <p role="alert" className="text-center text-stone-300">The catalog is temporarily unavailable. Please try again later or <Link href="/contact" className="underline">contact us</Link>.</p>}
       {catalogState === "ready" && filteredProducts.length === 0 && <p role="status" className="text-center text-stone-300">No products are currently listed in this selection.</p>}
