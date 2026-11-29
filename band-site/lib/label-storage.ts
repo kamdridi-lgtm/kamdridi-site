@@ -33,7 +33,7 @@ export type LabelApplication = {
   links: string;
   demos: LabelDemoFile[];
   status: LabelApplicationStatus;
-  paymentStatus: "simulated" | "unpaid" | "paid";
+  paymentStatus: "not_required" | "unpaid" | "paid";
   stripeSessionId?: string;
   stripeAccountId?: string;
   contractAccepted: boolean;
@@ -264,8 +264,8 @@ export async function createLabelApplication(input: {
     status: input.status,
     paymentStatus: input.paymentStatus,
     contractAccepted: input.contractAccepted,
-    revenueSplitArtist: 70,
-    revenueSplitLabel: 30,
+    revenueSplitArtist: 0,
+    revenueSplitLabel: 0,
     generatedRoyaltiesCents: 0,
     payableRoyaltiesCents: 0,
     createdAt: now(),
