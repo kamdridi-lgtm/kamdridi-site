@@ -19,7 +19,10 @@ export type EmailMessage = {
   subject: string;
   html: string;
   text: string;
-  status: "simulated" | "sent" | "failed";
+  status: "simulated" | "disabled" | "sent" | "failed";
+  provider?: "resend";
+  providerId?: string;
+  error?: string;
   createdAt: string;
 };
 
@@ -70,20 +73,80 @@ export function renderEmail(event: EmailEvent, params: Record<string, string>, l
   };
 }
 
-export async function sendLabelEmail(input: { event: EmailEvent; to: string; params?: Record<string, string>; language?: EmailLanguage }) {
+async function persistEmailLog(message: EmailMessage) {
+  const log = await readLabelJson<EmailMessage[]>("email-log.json", []);
+  log.unshift(message);
+  await writeLabelJson("email-log.json", log.slice(0, 2000));
+}
+
+export async function sendLabelEmail(input: {
+  event: EmailEvent;
+  to: string;
+  params?: Record<string, string>;
+  language?: EmailLanguage;
+  idempotencyKey?: string;
+}) {
   const rendered = renderEmail(input.event, input.params || {}, input.language || "fr");
   const message: EmailMessage = {
     id: `mail_${Date.now()}_${Math.random().toString(16).slice(2)}`,
     event: input.event,
     to: input.to,
     ...rendered,
-    status: process.env.LABEL_EMAIL_MODE === "production" && (process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY) ? "sent" : "simulated",
+    status: "disabled",
     createdAt: new Date().toISOString()
   };
 
-  const log = await readLabelJson<EmailMessage[]>("email-log.json", []);
-  log.unshift(message);
-  await writeLabelJson("email-log.json", log);
+  if (process.env.LABEL_EMAIL_MODE !== "production") {
+    await persistEmailLog(message);
+    return message;
+  }
+
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    message.status = "failed";
+    message.error = "RESEND_API_KEY is not configured.";
+    await persistEmailLog(message);
+    return message;
+  }
+
+  const from = process.env.LABEL_EMAIL_FROM?.trim() || "KAMDRIDI RECORDS <management@kamdridi.com>";
+
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        ...(input.idempotencyKey ? { "Idempotency-Key": input.idempotencyKey.slice(0, 256) } : {})
+      },
+      body: JSON.stringify({
+        from,
+        to: [input.to],
+        subject: rendered.subject,
+        html: rendered.html,
+        text: rendered.text
+      }),
+      cache: "no-store"
+    });
+
+    const payload = (await response.json().catch(() => ({}))) as { id?: string; message?: string; error?: string };
+
+    if (!response.ok || !payload.id) {
+      message.status = "failed";
+      message.provider = "resend";
+      message.error = payload.message || payload.error || `Resend request failed with HTTP ${response.status}.`;
+    } else {
+      message.status = "sent";
+      message.provider = "resend";
+      message.providerId = payload.id;
+    }
+  } catch (error) {
+    message.status = "failed";
+    message.provider = "resend";
+    message.error = error instanceof Error ? error.message : "Resend request failed.";
+  }
+
+  await persistEmailLog(message);
   return message;
 }
 
