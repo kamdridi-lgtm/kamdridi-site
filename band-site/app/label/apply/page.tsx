@@ -3,7 +3,7 @@ import { LabelApplyPortal } from "@/label/public/apply";
 
 export const metadata: Metadata = {
   title: "Apply to KAMDRIDI Records",
-  description: "Submit music to KAMDRIDI RECORDS for label review."
+  description: "Submit music to KAMDRIDI RECORDS for a private label review."
 };
 
 export default function LabelApplyPage() {
@@ -17,8 +17,8 @@ export default function LabelApplyPage() {
           KAMDRIDI RECORDS
         </h1>
         <p className="mt-6 text-sm leading-7 text-stone-300">
-          Submit two demos, your artist links, and the digital agreement. In simulation mode the submission goes directly to Pending Review;
-          when Stripe is configured, checkout collects the label submission fee first.
+          Submit two demos, your artist links, and enough context for a real label review. Submission is free and does not create a recording,
+          distribution, or revenue-split agreement.
         </p>
         <div className="mt-10 label-panel">
           <LabelApplyPortal />
