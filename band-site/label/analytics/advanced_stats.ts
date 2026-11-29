@@ -30,6 +30,8 @@ export type RoyaltyLine = {
 };
 
 export type RoyaltyReport = {
+  basis: "estimate";
+  warning: string;
   artist: LabelApplication;
   releases: LabelRelease[];
   split: RoyaltySplit;
@@ -47,7 +49,7 @@ export type RoyaltyReport = {
   };
 };
 
-const ratesCents: Record<StreamPlatform, number> = {
+const estimatedRatesCents: Record<StreamPlatform, number> = {
   spotify: 0.3,
   apple: 0.7,
   youtube: 0.1,
@@ -63,7 +65,7 @@ function cents(value: number) {
 export function calculateRoyaltyLines(stats: StreamStat[], split: RoyaltySplit): RoyaltyLine[] {
   return platforms.map((platform) => {
     const streams = stats.filter((stat) => stat.platform === platform).reduce((sum, stat) => sum + stat.streams, 0);
-    const grossCents = cents(streams * ratesCents[platform]);
+    const grossCents = cents(streams * estimatedRatesCents[platform]);
     const distributionFeeCents = cents(grossCents * (split.distributionFeePct / 100));
     const netCents = Math.max(0, grossCents - distributionFeeCents);
     return {
@@ -97,39 +99,7 @@ export async function recordStreamStats(input: Omit<StreamStat, "id" | "createdA
 export async function seedSimulatedStats() {
   const existing = await listStreamStats();
   if (existing.length) return existing;
-  const [artists, releases] = await Promise.all([listLabelApplications(), listLabelReleases()]);
-  const signed = artists.filter((artist) => artist.status === "signed");
-  const generated: StreamStat[] = [];
-  const months = Array.from({ length: 6 }, (_, i) => {
-    const date = new Date();
-    date.setMonth(date.getMonth() - (5 - i));
-    return date.toISOString().slice(0, 7);
-  });
-
-  for (const artist of signed) {
-    const artistReleases = releases.filter((release) => release.artistId === artist.id);
-    const releaseIds = artistReleases.length ? artistReleases.map((release) => release.id) : [`sim_${artist.id}`];
-    for (const releaseId of releaseIds) {
-      for (const month of months) {
-        for (const platform of platforms) {
-          const base = platform === "youtube" ? 4200 : platform === "spotify" ? 2200 : 900;
-          const growth = months.indexOf(month) + 1;
-          generated.push({
-            id: `stat_${artist.id}_${releaseId}_${platform}_${month}`,
-            artistId: artist.id,
-            releaseId,
-            platform,
-            month,
-            streams: Math.round(base * growth * (0.7 + Math.random() * 0.8)),
-            createdAt: new Date().toISOString()
-          });
-        }
-      }
-    }
-  }
-
-  await writeLabelJson("stream-stats.json", generated);
-  return generated;
+  throw new Error("Simulated streaming statistics have been removed. Import real platform statistics instead.");
 }
 
 export async function buildRoyaltyReport(artistId: string, split?: Partial<RoyaltySplit>): Promise<RoyaltyReport> {
@@ -139,8 +109,8 @@ export async function buildRoyaltyReport(artistId: string, split?: Partial<Royal
   const artistReleases = releases.filter((release) => release.artistId === artist.id);
   const stats = allStats.filter((stat) => stat.artistId === artist.id);
   const finalSplit: RoyaltySplit = {
-    artistPct: split?.artistPct ?? artist.revenueSplitArtist ?? 70,
-    labelPct: split?.labelPct ?? artist.revenueSplitLabel ?? 30,
+    artistPct: split?.artistPct ?? artist.revenueSplitArtist ?? 0,
+    labelPct: split?.labelPct ?? artist.revenueSplitLabel ?? 0,
     distributionFeePct: split?.distributionFeePct ?? 18
   };
   const lines = calculateRoyaltyLines(stats, finalSplit);
@@ -161,6 +131,8 @@ export async function buildRoyaltyReport(artistId: string, split?: Partial<Royal
     : 0;
 
   return {
+    basis: "estimate",
+    warning: "Estimated from stream counts and generic platform rates. Not a payable ledger and never used to trigger payouts.",
     artist,
     releases: artistReleases,
     split: finalSplit,
@@ -171,7 +143,7 @@ export async function buildRoyaltyReport(artistId: string, split?: Partial<Royal
     labelCents: lines.reduce((sum, line) => sum + line.labelCents, 0),
     monthly,
     lines,
-    annualProjectionCents: cents(averageMonthlyArtist * 12 * 1.18),
+    annualProjectionCents: cents(averageMonthlyArtist * 12),
     chartJs: {
       labels: monthly.map((month) => month.month),
       datasets: [
@@ -196,10 +168,10 @@ export function exportRoyaltyCsv(report: RoyaltyReport) {
   const rows = [
     ["Artist", report.artist.artistName],
     ["Total streams", String(report.totalStreams)],
-    ["Gross CAD", (report.grossCents / 100).toFixed(2)],
-    ["Net CAD", (report.netCents / 100).toFixed(2)],
-    ["Artist CAD", (report.artistCents / 100).toFixed(2)],
-    ["Label CAD", (report.labelCents / 100).toFixed(2)],
+    ["Estimated gross CAD", (report.grossCents / 100).toFixed(2)],
+    ["Estimated net CAD", (report.netCents / 100).toFixed(2)],
+    ["Estimated artist share CAD", (report.artistCents / 100).toFixed(2)],
+    ["Estimated label share CAD", (report.labelCents / 100).toFixed(2)],
     [],
     ["Month", "Streams", "Gross CAD", "Artist CAD", "Label CAD"],
     ...report.monthly.map((month) => [
@@ -222,7 +194,8 @@ export function exportRoyaltyPdfText(report: RoyaltyReport) {
     `Distribution fee: ${report.split.distributionFeePct}%`,
     `Total streams: ${report.totalStreams}`,
     `Gross: $${(report.grossCents / 100).toFixed(2)} CAD`,
-    `Artist payable: $${(report.artistCents / 100).toFixed(2)} CAD`,
-    `Annual projection: $${(report.annualProjectionCents / 100).toFixed(2)} CAD`
+    `Estimated artist share: ${(report.artistCents / 100).toFixed(2)} CAD`,
+    `Annualized estimate: ${(report.annualProjectionCents / 100).toFixed(2)} CAD`,
+    `WARNING: ${report.warning}`
   ].join("\n");
 }
