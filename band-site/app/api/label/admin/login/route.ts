@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { createSessionToken, getSessionCookieOptions, sessionCookie } from "@/lib/session";
 import { siteMeta } from "@/data/site";
 
+// Deployment refresh only: pick up the current admin environment variables.
 export async function POST(request: Request) {
   try {
     const body = await request.json();
