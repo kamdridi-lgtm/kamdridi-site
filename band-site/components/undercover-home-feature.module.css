@@ -1,0 +1,73 @@
+.banner {
+  isolation: isolate;
+  box-shadow:
+    0 0 0 1px rgb(255 181 68 / 45%),
+    0 0 22px rgb(255 151 35 / 52%),
+    0 0 58px rgb(255 83 19 / 30%);
+}
+
+.banner:hover,
+.banner:focus-visible {
+  box-shadow:
+    0 0 0 1px rgb(255 221 158 / 85%),
+    0 0 28px rgb(255 164 46 / 72%),
+    0 0 65px rgb(255 83 19 / 40%);
+}
+
+.banner::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 222 155 / 96%),
+    inset 0 0 24px rgb(255 161 49 / 55%);
+  pointer-events: none;
+  content: "";
+  animation: edgePulse 4.8s ease-in-out infinite;
+}
+
+.spotlight {
+  position: absolute;
+  inset: -45% -12%;
+  background: radial-gradient(
+    ellipse at 50% 56%,
+    rgb(255 224 161 / 83%) 0%,
+    rgb(255 120 27 / 54%) 26%,
+    transparent 64%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: spotlightSweep 4.8s ease-in-out infinite alternate;
+}
+
+@keyframes edgePulse {
+  0%, 100% { opacity: 0.42; }
+  48% { opacity: 1; }
+}
+
+@keyframes spotlightSweep {
+  0% {
+    opacity: 0.42;
+    transform: translate3d(-34%, 12%, 0) scale(0.8);
+  }
+  48% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.54;
+    transform: translate3d(36%, -9%, 0) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner::after {
+    animation: none;
+    opacity: 0.74;
+  }
+
+  .spotlight {
+    animation: none;
+    opacity: 0.64;
+  }
+}

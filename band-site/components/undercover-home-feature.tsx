@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Pause, Play, ShoppingBag } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import styles from "./undercover-home-feature.module.css";
 
 const UNDERCOVER_URL = "/undercover/index.html";
 const CATALOG_URL = "https://retoydsgsuvznlpsguts.supabase.co/functions/v1/commerce-catalog";
@@ -40,10 +41,11 @@ export function UndercoverHomeFeatureBanner() {
     <section id="undercover-feature" className="relative z-10 border-b border-[#a86225]/25 px-3 py-5 sm:px-6 sm:py-8" aria-label="Featured release UNDERCOVER">
       <Link
         href={UNDERCOVER_URL}
-        className="group relative mx-auto flex min-h-[146px] max-w-7xl items-center overflow-hidden rounded-2xl border border-[#efab40]/80 bg-[#110709] shadow-[0_0_36px_rgba(185,62,24,0.16)] transition hover:border-[#ffe0a1] hover:shadow-[0_0_44px_rgba(208,86,29,0.28)] sm:min-h-[190px]"
+        className={`${styles.banner} group relative mx-auto flex min-h-[146px] max-w-7xl items-center overflow-hidden rounded-2xl border border-[#efab40]/80 bg-[#110709] transition hover:border-[#ffe0a1] sm:min-h-[190px]`}
       >
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_55%,rgba(170,35,16,0.64),transparent_45%),radial-gradient(ellipse_at_85%_25%,rgba(166,48,28,0.28),transparent_48%),linear-gradient(100deg,#090406,#180607_48%,#050304)]" />
         <div className="absolute inset-0 opacity-55 mix-blend-screen" style={{ backgroundImage: "url('/undercover/assets/embedded-84ac84f87378ebe4508ce958.webp')", backgroundSize: "cover", backgroundPosition: "center 42%" }} />
+        <div className={styles.spotlight} aria-hidden="true" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,2,3,0.05),rgba(4,2,3,0.84)_40%,rgba(8,2,3,0.62))]" />
         <div className="relative flex w-[29%] max-w-[270px] flex-none items-center justify-center px-2 sm:w-[32%] sm:px-7">
           <Image src="/undercover/assets/kamdridi-undercover-crystal.png" alt="KAM DRIDI UNDERCOVER artwork" width={480} height={340} className="max-h-[122px] w-full object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.95)] sm:max-h-[175px]" unoptimized />
