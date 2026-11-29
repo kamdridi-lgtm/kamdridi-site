@@ -36,6 +36,11 @@ const EXCAVATION_TEE: CommerceProduct = {
   sizes: ["S", "M", "L", "XL", "XXL"]
 };
 
+const PRODUCT_IMAGE_OVERRIDES: Record<string, string> = {
+  "printify-6a9f4be42198071f540cee93": "/store/merch/signal-target-tee-front-back.webp",
+  "printify-6a9f2da33162b7d8e80b754a": "/store/merch/salieris-hands-printify-tee.jpg"
+};
+
 type RemoteProduct = {
   id: string;
   slug: string;
@@ -65,6 +70,8 @@ type RemoteProduct = {
 };
 
 function normalizeRemoteProduct(product: RemoteProduct): CommerceProduct {
+  const imageOverride = PRODUCT_IMAGE_OVERRIDES[product.id];
+
   return {
     id: product.id,
     slug: product.slug,
@@ -74,7 +81,11 @@ function normalizeRemoteProduct(product: RemoteProduct): CommerceProduct {
     projectSlug: product.project_slug,
     category: product.category,
     description: product.description,
-    images: product.id === "printify-6a9f4be42198071f540cee93" ? ["/store/merch/signal-target-tee-front-back.webp"] : (Array.isArray(product.images) && product.images.length > 0 ? product.images : ["/assets/images/releases/war-machines-cover.png"]),
+    images: imageOverride
+      ? [imageOverride]
+      : Array.isArray(product.images) && product.images.length > 0
+        ? product.images
+        : ["/assets/images/releases/war-machines-cover.png"],
     priceCents: product.price_cents,
     currency: product.currency,
     saleMode: product.sale_mode,
@@ -239,9 +250,21 @@ export function Storefront({ checkoutEnabled }: { checkoutEnabled: boolean }) {
     const isSoldOut = product.saleMode === "sold_out";
     const isComingSoon = product.saleMode === "coming_soon";
     const isUnavailable = isSoldOut || isComingSoon || !checkoutEnabled || !product.checkoutEnabled;
+    const productCategory = product.category.toLowerCase();
+    const suggestedProducts = availableRecommendations
+      .filter((other) => other.id !== product.id && (
+        other.projectSlug === product.projectSlug || other.category.toLowerCase() === productCategory
+      ))
+      .sort((a, b) => recommendationScore(b) - recommendationScore(a))
+      .slice(0, 2);
+
+    function recommendationScore(other: CommerceProduct) {
+      return Number(other.projectSlug === product.projectSlug) * 2
+        + Number(other.category.toLowerCase() === productCategory);
+    }
 
     return (
-      <div key={product.id} id={product.id} className="group relative flex flex-col overflow-hidden rounded-[24px] border border-white/10 bg-black/40">
+      <div key={product.id} id={product.id} tabIndex={-1} className="group relative flex scroll-mt-28 flex-col overflow-hidden rounded-[24px] border border-white/10 bg-black/40">
         <div className="relative aspect-square overflow-hidden bg-black/60">
           <Image
             src={product.images[0]}
@@ -329,6 +352,29 @@ export function Storefront({ checkoutEnabled }: { checkoutEnabled: boolean }) {
             {getButtonLabel(product)}
             {!isUnavailable && <ShoppingBag className="h-4 w-4" />}
           </button>
+          {suggestedProducts.length > 0 && (
+            <div className="mt-5 border-t border-white/10 pt-4">
+              <p className="mb-2 text-xs font-semibold text-[#f4c66a]">You may also like</p>
+              <ul className="grid gap-2">
+                {suggestedProducts.map((other) => (
+                  <li key={other.id}>
+                    <a
+                      href={`#${encodeURIComponent(other.id)}`}
+                      className="flex min-w-0 items-center gap-3 rounded-lg p-1 text-sm text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-[#f4c66a]"
+                    >
+                      <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded bg-black/60">
+                        <Image src={other.images[0]} alt="" fill sizes="44px" className="object-cover" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block leading-snug">{other.name}</span>
+                        <span className="text-xs text-stone-400">{formatCurrency(other.priceCents / 100)}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -351,6 +397,12 @@ export function Storefront({ checkoutEnabled }: { checkoutEnabled: boolean }) {
     if (activeFilter === "digital") return p.category === "Digital Access" || p.saleMode === "digital";
     return p.projectSlug === activeFilter;
   });
+
+  const availableRecommendations = checkoutEnabled
+    ? filteredProducts.filter((product) =>
+      product.checkoutEnabled && product.saleMode !== "sold_out" && product.saleMode !== "coming_soon"
+    )
+    : [];
 
   const featured = filteredProducts.filter((p) => p.id === "kamdridi-gold-logo-tee" || p.id === "echoes-unearthed-crest-tee" || p.id === "echoes-brasil-expanded-2026");
   const australia = filteredProducts.filter((p) => p.projectSlug === "australia-17-for-ever");
