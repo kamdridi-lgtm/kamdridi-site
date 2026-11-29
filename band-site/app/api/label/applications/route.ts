@@ -1,9 +1,9 @@
+import crypto from "node:crypto";
 import { NextResponse } from "next/server";
-import { getStripeServer } from "@/lib/stripe";
-import { createLabelApplication, listLabelApplications, updateLabelApplication } from "@/lib/label-storage";
+import { createLabelApplication, listLabelApplications } from "@/lib/label-storage";
 import { requireLabelAdmin } from "@/lib/label-auth";
 import { sendLabelEmail } from "@/label/notifications/email_system";
-import { checkRateLimit, verifyRecaptchaSimulation } from "@/label/security/backup";
+import { checkRateLimit } from "@/label/security/backup";
 import { storeLabelFile } from "@/lib/label-file-storage";
 import type { LabelDemoFile } from "@/lib/label-storage";
 
@@ -15,27 +15,28 @@ export async function GET() {
     await requireLabelAdmin();
     return NextResponse.json({ applications: await listLabelApplications() });
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Unauthorized." }, { status: 401 });
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Unauthorized." },
+      { status: 401 }
+    );
   }
 }
 
 export async function POST(request: Request) {
   try {
-    const ip = request.headers.get("x-forwarded-for") || "unknown";
-    const rate = await checkRateLimit(`label-apply:${ip}`, 20, 60 * 60 * 1000);
-    if (!rate.allowed) return NextResponse.json({ error: "Too many submissions. Try again later." }, { status: 429 });
+    const forwarded = request.headers.get("x-forwarded-for") || "unknown";
+    const ip = forwarded.split(",")[0]?.trim() || "unknown";
+    const ipHash = crypto.createHash("sha256").update(ip).digest("hex");
+    const rate = await checkRateLimit(`label-apply:${ipHash}`, 10, 60 * 60 * 1000);
+    if (!rate.allowed) {
+      return NextResponse.json({ error: "Too many submissions. Try again later." }, { status: 429 });
+    }
 
     const form = await request.formData();
-    if (!verifyRecaptchaSimulation(String(form.get("recaptchaToken") || ""))) {
-      return NextResponse.json({ error: "Spam protection failed." }, { status: 400 });
-    }
-    const demos = (await Promise.all([
-      storeLabelFile(form.get("demo1") as File | null, "demos"),
-      storeLabelFile(form.get("demo2") as File | null, "demos")
-    ])).filter(Boolean) as LabelDemoFile[];
 
-    if (demos.length < 2) {
-      return NextResponse.json({ error: "Two demo audio files are required." }, { status: 400 });
+    // Hidden honeypot field. Real users never fill it.
+    if (String(form.get("website") || "").trim()) {
+      return NextResponse.json({ error: "Submission rejected." }, { status: 400 });
     }
 
     const artistName = String(form.get("artistName") || "").trim();
@@ -43,14 +44,34 @@ export async function POST(request: Request) {
     const email = String(form.get("email") || "").trim().toLowerCase();
     const bio = String(form.get("bio") || "").trim();
     const links = String(form.get("links") || "").trim();
-    const contractAccepted = String(form.get("contractAccepted")) === "true";
+    const rightsConfirmed = String(form.get("rightsConfirmed")) === "true";
+    const demo1 = form.get("demo1");
+    const demo2 = form.get("demo2");
 
-    if (!artistName || !legalName || !email || !bio || !links || !contractAccepted) {
-      return NextResponse.json({ error: "Complete artist info and contract acceptance are required." }, { status: 400 });
+    if (!artistName || !legalName || !email || !bio || !links || !rightsConfirmed) {
+      return NextResponse.json(
+        { error: "Complete artist info and rights confirmation are required." },
+        { status: 400 }
+      );
     }
 
-    const stripe = getStripeServer();
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      return NextResponse.json({ error: "A valid email address is required." }, { status: 400 });
+    }
+
+    if (!(demo1 instanceof File) || !(demo2 instanceof File)) {
+      return NextResponse.json({ error: "Two demo audio files are required." }, { status: 400 });
+    }
+
+    const demos = (await Promise.all([
+      storeLabelFile(demo1, "demos"),
+      storeLabelFile(demo2, "demos")
+    ])).filter(Boolean) as LabelDemoFile[];
+
+    if (demos.length < 2) {
+      return NextResponse.json({ error: "Two demo audio files are required." }, { status: 400 });
+    }
+
     const app = await createLabelApplication({
       artistName,
       legalName,
@@ -58,49 +79,40 @@ export async function POST(request: Request) {
       bio,
       links,
       demos,
-      contractAccepted,
-      paymentStatus: stripe ? "unpaid" : "simulated",
-      status: stripe ? "awaiting_payment" : "pending_review"
+      contractAccepted: false,
+      paymentStatus: "not_required",
+      status: "pending_review"
     });
 
-    if (!stripe) {
-      await sendLabelEmail({ event: "application_received", to: process.env.LABEL_ADMIN_EMAILS?.split(",")[0] || "contact@kamdridi.com" });
-      return NextResponse.json({
-        mode: "simulated",
-        application: app,
-        message: "Application submitted in simulation mode. Status is Pending Review."
-      });
+    const adminRecipient =
+      process.env.LABEL_ADMIN_EMAILS?.split(",").map((value) => value.trim()).find(Boolean) ||
+      "contact@kamdridi.com";
+
+    const notification = await sendLabelEmail({
+      event: "application_received",
+      to: adminRecipient,
+      params: { artistName },
+      idempotencyKey: `label-application-${app.id}`
+    });
+
+    if (notification.status === "failed") {
+      console.error("[Label Application] Admin notification failed:", notification.error);
     }
 
-    const session = await stripe.checkout.sessions.create({
-      mode: "payment",
-      success_url: `${siteUrl}/label/apply?submitted=paid&application=${app.id}`,
-      cancel_url: `${siteUrl}/label/apply?submitted=cancelled&application=${app.id}`,
-      line_items: [
-        {
-          quantity: 1,
-          price_data: {
-            currency: "cad",
-            unit_amount: Number(process.env.LABEL_APPLICATION_FEE_CENTS || 2000),
-            product_data: {
-              name: "KAMDRIDI RECORDS Label Submission Fee",
-              metadata: { labelApplicationId: app.id }
-            }
-          }
-        }
-      ],
-      metadata: {
-        type: "label_application",
-        labelApplicationId: app.id,
-        artistName: app.artistName,
-        artistEmail: app.email
-      }
-    });
-
-    await updateLabelApplication(app.id, { stripeSessionId: session.id });
-    await sendLabelEmail({ event: "application_received", to: process.env.LABEL_ADMIN_EMAILS?.split(",")[0] || "contact@kamdridi.com" });
-    return NextResponse.json({ mode: "stripe", application: app, url: session.url });
+    return NextResponse.json(
+      {
+        mode: "review",
+        application: app,
+        message:
+          "Application received for review. No fee has been charged and no label agreement is created by this submission."
+      },
+      { status: 201 }
+    );
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Application failed." }, { status: 500 });
+    console.error("[Label Application] Submission failed:", error);
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Application failed." },
+      { status: 500 }
+    );
   }
 }
