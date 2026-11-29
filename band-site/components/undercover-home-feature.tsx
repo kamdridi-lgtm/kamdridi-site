@@ -41,11 +41,12 @@ export function UndercoverHomeFeatureBanner() {
     <section id="undercover-feature" className="relative z-10 border-b border-[#a86225]/25 px-3 py-5 sm:px-6 sm:py-8" aria-label="Featured release UNDERCOVER">
       <Link
         href={UNDERCOVER_URL}
-        className={`${styles.banner} group relative mx-auto flex min-h-[146px] max-w-7xl items-center overflow-hidden rounded-2xl border border-[#efab40]/80 bg-[#110709] transition hover:border-[#ffe0a1] sm:min-h-[190px]`}
+        className={`${styles.banner} group relative mx-auto flex min-h-[146px] max-w-7xl items-center overflow-hidden rounded-2xl border border-[#e995ff]/90 bg-[#110709] transition hover:border-[#ffe1f7] sm:min-h-[190px]`}
       >
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_55%,rgba(170,35,16,0.64),transparent_45%),radial-gradient(ellipse_at_85%_25%,rgba(166,48,28,0.28),transparent_48%),linear-gradient(100deg,#090406,#180607_48%,#050304)]" />
         <div className="absolute inset-0 opacity-55 mix-blend-screen" style={{ backgroundImage: "url('/undercover/assets/embedded-84ac84f87378ebe4508ce958.webp')", backgroundSize: "cover", backgroundPosition: "center 42%" }} />
         <div className={styles.spotlight} aria-hidden="true" />
+        <div className={styles.lightning} aria-hidden="true" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,2,3,0.05),rgba(4,2,3,0.84)_40%,rgba(8,2,3,0.62))]" />
         <div className="relative flex w-[29%] max-w-[270px] flex-none items-center justify-center px-2 sm:w-[32%] sm:px-7">
           <Image src="/undercover/assets/kamdridi-undercover-crystal.png" alt="KAM DRIDI UNDERCOVER artwork" width={480} height={340} className="max-h-[122px] w-full object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.95)] sm:max-h-[175px]" unoptimized />
@@ -59,8 +60,8 @@ export function UndercoverHomeFeatureBanner() {
           </h2>
           <p className="mt-2 text-[9px] uppercase tracking-[0.15em] text-white sm:text-sm sm:tracking-[0.37em]">The songs that made me</p>
         </div>
-        <div className="relative flex w-10 flex-none items-center justify-center pr-2 text-[#ffc36a] transition group-hover:translate-x-1 sm:w-20">
-          <ArrowRight size={34} strokeWidth={1.8} aria-hidden="true" className="drop-shadow-[0_0_12px_rgba(244,149,52,0.7)] sm:h-12 sm:w-12" />
+        <div className="relative flex w-10 flex-none items-center justify-center pr-2 text-[#ffe1f7] transition group-hover:translate-x-1 sm:w-20">
+          <ArrowRight size={34} strokeWidth={1.8} aria-hidden="true" className="drop-shadow-[0_0_12px_rgba(255,91,212,0.85)] sm:h-12 sm:w-12" />
         </div>
       </Link>
       <div className="mx-auto mt-2 flex max-w-7xl justify-center text-[10px] uppercase tracking-[0.24em] text-[#b78a54]">
