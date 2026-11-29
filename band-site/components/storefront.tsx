@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingBag } from "lucide-react";
+import { Package, ShoppingBag } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useApp } from "@/components/providers";
@@ -38,7 +38,19 @@ const EXCAVATION_TEE: CommerceProduct = {
 
 const PRODUCT_IMAGE_OVERRIDES: Record<string, string> = {
   "printify-6a9f4be42198071f540cee93": "/store/merch/signal-target-tee-front-back.webp",
-  "printify-6a9f2da33162b7d8e80b754a": "/store/merch/salieris-hands-printify-tee.jpg"
+  "printify-6a9f2da33162b7d8e80b754a": "/store/merch/salieris-hands-printify-tee.jpg",
+  "printify-6a9cbd18b94889af9e090807": "/store/merch/catalog/printify-6a9cbd18b94889af9e090807.webp",
+  "printify-6a9d6702623fad2d7907246f": "/store/merch/catalog/printify-6a9d6702623fad2d7907246f.webp",
+  "printify-6a9ea890809f36822405c13c": "/store/merch/catalog/printify-6a9ea890809f36822405c13c.webp",
+  "printify-6a9f26d0f7e35632ab03cadb": "/store/merch/catalog/printify-6a9f26d0f7e35632ab03cadb.webp",
+  "printify-6a9f3ee720baf6334b00cedd": "/store/merch/catalog/printify-6a9f3ee720baf6334b00cedd.webp",
+  "printify-6a9f422cd40fdb1591080353": "/store/merch/catalog/printify-6a9f422cd40fdb1591080353.webp",
+  "printify-6a9f46a825527eb794014cbd": "/store/merch/catalog/printify-6a9f46a825527eb794014cbd.webp",
+  "printify-6a9f48ea93c507e7bf0282cd": "/store/merch/catalog/printify-6a9f48ea93c507e7bf0282cd.webp",
+  "printify-6a9f61cb25527eb7940167f9": "/store/merch/catalog/printify-6a9f61cb25527eb7940167f9.webp",
+  "printify-6a9ffa256ea49a878c01d83c": "/store/merch/catalog/printify-6a9f422cd40fdb1591080353.webp",
+  "printify-6aa1c4cac89596b7df0c6085": "/store/merch/catalog/printify-6aa1c4cac89596b7df0c6085.webp",
+  "printify-6aac9eaa3b171a63e70524ce": "/store/merch/catalog/printify-6aac9eaa3b171a63e70524ce.webp"
 };
 
 type RemoteProduct = {
@@ -266,13 +278,19 @@ export function Storefront({ checkoutEnabled }: { checkoutEnabled: boolean }) {
     return (
       <div key={product.id} id={product.id} tabIndex={-1} className="group relative flex scroll-mt-28 flex-col overflow-hidden rounded-[24px] border border-white/10 bg-black/40">
         <div className="relative aspect-square overflow-hidden bg-black/60">
-          <Image
-            src={product.images[0]}
-            alt={product.name}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className={`object-cover transition duration-700 ${isSoldOut ? "grayscale opacity-50" : "group-hover:scale-105"}`}
-          />
+          {product.id === "kamdridi-logo-keychain" && isComingSoon ? (
+            <div aria-hidden="true" className="grid h-full place-items-center bg-[radial-gradient(ellipse_at_center,#361b1a,#0c0909_73%)]">
+              <Package className="h-16 w-16 text-[#dabb87]" strokeWidth={1} />
+            </div>
+          ) : (
+            <Image
+              src={product.images[0]}
+              alt={product.name}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className={`object-cover transition duration-700 ${isSoldOut ? "grayscale opacity-50" : "group-hover:scale-105"}`}
+            />
+          )}
           {product.saleMode === "preorder" && (
             <div className="absolute left-4 top-4 rounded-full border border-amber-500/30 bg-amber-950/80 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-amber-500 backdrop-blur">
               Pre-order

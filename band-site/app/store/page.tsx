@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Package } from "lucide-react";
 import { CTAButton, Section, SectionHeading } from "@/components/ui";
 import { Storefront } from "@/components/storefront";
 import { hasStripeServerCredentials } from "@/lib/stripe";
@@ -97,7 +98,7 @@ export default function StorePage() {
                 {
                   title: "Boxed Keychain",
                   price: "Coming soon",
-                  image: "/store/merch/our-lost-dreams-keychain.svg",
+                  image: null,
                   href: "#kamdridi-logo-keychain"
                 }
               ].map((item) => (
@@ -106,7 +107,13 @@ export default function StorePage() {
                   href={item.href}
                   className={`group relative min-h-[300px] overflow-hidden border bg-black ${item.title === "Boxed Keychain" ? "border-red-500/45" : "border-white/10"}`}
                 >
-                  <Image src={item.image} alt={item.title} fill className="object-cover transition duration-500 group-hover:scale-105" />
+                  {item.image ? (
+                    <Image src={item.image} alt={item.title} fill className="object-cover transition duration-500 group-hover:scale-105" />
+                  ) : (
+                    <div aria-hidden="true" className="absolute inset-0 flex justify-center bg-[radial-gradient(ellipse_at_50%_30%,#472521,#100b0b_72%)] pt-10">
+                      <Package className="h-16 w-16 text-[#dabb87]" strokeWidth={1} />
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.05),rgba(0,0,0,0.78))]" />
                   <div className="absolute inset-x-0 bottom-0 p-4">
                     <p className={`text-[10px] uppercase tracking-[0.28em] ${item.title === "Boxed Keychain" ? "text-red-300" : "text-[#f4c66a]"}`}>
