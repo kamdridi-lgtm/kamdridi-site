@@ -39,7 +39,7 @@ export function UndercoverHomeFeatureBanner() {
   return (
     <section id="undercover-feature" className="relative z-10 border-b border-[#a86225]/25 px-3 py-5 sm:px-6 sm:py-8" aria-label="Featured release UNDERCOVER">
       <Link
-        href="#undercover-tracks"
+        href={UNDERCOVER_URL}
         className="group relative mx-auto flex min-h-[146px] max-w-7xl items-center overflow-hidden rounded-2xl border border-[#efab40]/80 bg-[#110709] shadow-[0_0_36px_rgba(185,62,24,0.16)] transition hover:border-[#ffe0a1] hover:shadow-[0_0_44px_rgba(208,86,29,0.28)] sm:min-h-[190px]"
       >
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_55%,rgba(170,35,16,0.64),transparent_45%),radial-gradient(ellipse_at_85%_25%,rgba(166,48,28,0.28),transparent_48%),linear-gradient(100deg,#090406,#180607_48%,#050304)]" />
