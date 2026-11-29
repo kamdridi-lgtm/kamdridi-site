@@ -46,7 +46,6 @@ export function UndercoverHomeFeatureBanner() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_55%,rgba(170,35,16,0.64),transparent_45%),radial-gradient(ellipse_at_85%_25%,rgba(166,48,28,0.28),transparent_48%),linear-gradient(100deg,#090406,#180607_48%,#050304)]" />
         <div className="absolute inset-0 opacity-55 mix-blend-screen" style={{ backgroundImage: "url('/undercover/assets/embedded-84ac84f87378ebe4508ce958.webp')", backgroundSize: "cover", backgroundPosition: "center 42%" }} />
         <div className={styles.spotlight} aria-hidden="true" />
-        <div className={styles.lightning} aria-hidden="true" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,2,3,0.05),rgba(4,2,3,0.84)_40%,rgba(8,2,3,0.62))]" />
         <div className="relative flex w-[29%] max-w-[270px] flex-none items-center justify-center px-2 sm:w-[32%] sm:px-7">
           <Image src="/undercover/assets/kamdridi-undercover-crystal.png" alt="KAM DRIDI UNDERCOVER artwork" width={480} height={340} className="max-h-[122px] w-full object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.95)] sm:max-h-[175px]" unoptimized />
