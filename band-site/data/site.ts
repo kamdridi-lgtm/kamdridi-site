@@ -433,13 +433,12 @@ export const membershipTiers: MembershipTier[] = [
     name: "INNER CIRCLE MEMBERSHIP",
     priceLabel: "$5 / month",
     description:
-      "For fans who want a direct line into the Echoes Unearthed universe with private updates, first-wave access, and the first protocol unlocked.",
+      "For fans who want a direct line into the Echoes Unearthed universe with private updates, first-wave access, and a partial vault archive.",
     checkoutUrl: process.env.NEXT_PUBLIC_STRIPE_LINK_INNER_CIRCLE || "",
     checkoutLabel: "Join Inner Circle",
     requestUrl: `mailto:${siteMeta.email}?subject=Inner%20Circle%20Membership%20Request`,
     requestLabel: "Request Inner Circle Access",
     features: [
-      "Access to the first game in Games Protocol",
       "Partial fan vault access",
       "Private updates and member-only announcements",
       "Early access to selected merch drops"
@@ -457,7 +456,7 @@ export const membershipTiers: MembershipTier[] = [
     requestLabel: "Request Collector Access",
     features: [
       "Everything in Inner Circle",
-      "Access to both games",
+      "Coming soon: both games included at no extra charge once available",
       "Full fan vault access and collector section",
       "Priority early merch access",
       "Exclusive drops and premium content"
@@ -498,7 +497,7 @@ export const socialFeed = [
 
 export const privateVault = {
   intro:
-    "Fan club members get private clips, rehearsal previews, pre-sale alerts, game protocol access, and early entry to premium drops inside the Echoes Unearthed world.",
+    "Fan club members get private clips, rehearsal previews, pre-sale alerts and early entry to premium drops inside the Echoes Unearthed world.",
   videos: [
     "Echoes Unearthed studio diary",
     "Private rehearsal cut: War Machines",
@@ -510,8 +509,8 @@ export const privateVault = {
     "Early fan-club discussion for upcoming merch access"
   ],
   accessNotes: [
-    "Inner Circle unlocks the first game, private updates, and a partial vault archive.",
-    "Collector unlocks both game protocols, the full vault, collector-only drops, and deeper archive access."
+    "Inner Circle includes private updates and a partial vault archive.",
+    "Collector includes the full vault, collector-only drops and deeper archive access. Both games are planned as future benefits."
   ]
 };
 
@@ -600,7 +599,7 @@ export const fanClubHubSections = [
   {
     id: "game-access",
     title: "Game Access",
-    description: "Protocol launch cards for members, including The Gilded Null and the deeper Collector-only sequence."
+    description: "The Gilded Null — Act I and Act II — War Machines are in development."
   },
   {
     id: "comic-access",

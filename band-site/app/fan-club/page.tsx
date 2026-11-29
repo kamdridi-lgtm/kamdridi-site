@@ -5,7 +5,7 @@ import { CTAButton, Section, SectionHeading } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Fan Club",
   description:
-    "Join the KAMDRIDI fan club with membership tiers, game access, comic access, and exclusive Echoes Unearthed content."
+    "Join the KAMDRIDI fan club with membership tiers, upcoming games, comic access, and exclusive Echoes Unearthed content."
 };
 
 const fanClubHeroVideo = "/videos/fan-club-hero-grok.mp4";
@@ -41,13 +41,13 @@ export default function FanClubPage() {
           </h1>
           <p className="mt-6 max-w-3xl text-base leading-8 text-stone-300">
             {membershipCheckoutLive
-              ? "Join the KAMDRIDI member world for private updates, game access, vault material, comic drops, and early merch access."
-              : "Membership access is handled directly right now. Request your tier, then use your site account for game previews, comic access, vault drops, and updates."}
+              ? "Join the KAMDRIDI member world for private updates, vault material, comic drops, and early merch access."
+              : "Membership access is handled directly right now. Request your tier, then use your site account for comic access, vault drops, and updates."}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <CTAButton href="#membership-area">Membership Area</CTAButton>
             <CTAButton href="/games" tone="secondary">
-              Game Access
+              Games · Coming Soon
             </CTAButton>
           </div>
         </div>
@@ -59,7 +59,7 @@ export default function FanClubPage() {
           title="The Echoes Unearthed member hub"
           description={
             membershipCheckoutLive
-              ? "Pick the tier that fits your access level. Inner Circle opens the first protocol; Collector opens the deeper archive."
+              ? "Pick the tier that fits your access level. Inner Circle includes private updates and partial vault access. Collector opens the deeper archive."
               : "Pick the tier that fits your access level. Requests are handled directly, while site accounts keep your private access organized."
           }
         />

@@ -1,11 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { GlassCard } from "@/components/ui";
 import {
   fanClubHubSections,
-  gameExperiences,
   membershipTiers,
   privateVault,
   siteMeta
@@ -23,7 +21,7 @@ const memberQuickLinks = [
   {
     id: "fan-link-games",
     title: "Games Protocol",
-    description: "Launch The Gilded Null and move deeper into the protocol archive.",
+    description: "See what is planned for The Gilded Null and Act II — War Machines.",
     href: "/games"
   },
   {
@@ -139,7 +137,7 @@ export function FanClubPanel({
             <span className="border border-[#f4c66a]/35 bg-[#f4c66a]/10 px-4 py-2 text-[#f4c66a]">
               Private vault
             </span>
-            <span className="border border-white/10 px-4 py-2">Game access</span>
+            <span className="border border-white/10 px-4 py-2">Games coming soon</span>
             <span className="border border-white/10 px-4 py-2">Early merch</span>
           </div>
         </div>
@@ -229,47 +227,19 @@ export function FanClubPanel({
               : "Request-based memberships"}
           </span>
           <span className="rounded-full border border-white/10 px-4 py-2">Private vault</span>
-          <span className="rounded-full border border-white/10 px-4 py-2">Game access</span>
+          <span className="rounded-full border border-white/10 px-4 py-2">Games coming soon</span>
           <span className="rounded-full border border-white/10 px-4 py-2">Early merch access</span>
         </div>
         {status ? <p className="mt-4 text-sm text-emerald-200">{status}</p> : null}
       </GlassCard>
 
-      <div id="game-access" className="grid gap-6 lg:grid-cols-2">
-        {gameExperiences.map((game) => (
-          <GlassCard key={game.id} className="overflow-hidden p-0">
-            <div className="relative h-72">
-              <Image src={game.poster} alt={`${game.title} official poster`} fill className="object-cover" />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.06),rgba(0,0,0,0.88))]" />
-              <div className="absolute inset-x-0 bottom-0 p-6">
-                <p className="text-xs uppercase tracking-[0.45em] text-[#f4c66a]">{game.title}</p>
-                <h2 className="mt-3 font-display text-4xl uppercase tracking-[0.08em] text-white">
-                  {game.subtitle}
-                </h2>
-              </div>
-            </div>
-            <div className="p-6">
-              <p className="text-sm leading-7 text-stone-400">{game.description}</p>
-              <div className="mt-6 flex flex-wrap gap-3 text-[11px] uppercase tracking-[0.25em] text-stone-400">
-                <span className="rounded-full border border-white/10 px-3 py-2">{game.membership}</span>
-                {game.comingSoon ? (
-                  <span className="rounded-full border border-[#f4c66a]/30 bg-[#f4c66a]/10 px-3 py-2 text-[#f4c66a]">
-                    Collector Preview
-                  </span>
-                ) : null}
-              </div>
-              <a
-                href={game.launchUrl}
-                target={game.launchUrl.startsWith("/") ? undefined : "_blank"}
-                rel={game.launchUrl.startsWith("/") ? undefined : "noreferrer"}
-                className="mt-8 inline-flex rounded-full bg-[#f4c66a] px-6 py-4 text-xs uppercase tracking-[0.25em] text-black transition hover:bg-[#ffd989]"
-              >
-                {game.launcherLabel}
-              </a>
-            </div>
-          </GlassCard>
-        ))}
-      </div>
+      <GlassCard id="game-access">
+        <p className="text-xs uppercase tracking-[0.45em] text-[#f4c66a]">Coming soon</p>
+        <h2 className="mt-3 font-display text-4xl uppercase tracking-[0.08em] text-white">Games in development</h2>
+        <p className="mt-4 text-sm leading-7 text-stone-300">
+          The Gilded Null — Act I and Act II — War Machines are currently unavailable. Collector members are planned to get access to both games at no extra charge once they are available.
+        </p>
+      </GlassCard>
 
       <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
         <div className="grid gap-6">
@@ -303,7 +273,7 @@ export function FanClubPanel({
               Login or create an account
             </h2>
             <p className="mt-4 text-sm leading-7 text-stone-400">
-              Site accounts control the vault, game access, and member session inside this site.
+              Site accounts control vault access and the member session inside this site.
               {membershipCheckoutLive
                 ? " Hosted billing can run separately from the account you use here."
                 : " Membership requests are currently handled directly, while the account you create here still controls your private site session."}
