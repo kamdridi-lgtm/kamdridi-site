@@ -29,7 +29,8 @@ const tracks = [
   { title: "Sign of the Times", artist: "Dokken", slug: "sign-of-the-times", art: "dokken.webp", mp3: null },
   { title: "Hearts on Fire", artist: "John Cafferty", slug: "hearts-on-fire", art: "hearts-on-fire.webp", mp3: null },
   { title: "Candy in Your Hands", artist: "Rick Savage", slug: "candy-in-your-hands", art: "candy-in-your-hands.webp", mp3: null },
-  { title: "Wait", artist: "The Jacksons", slug: "wait", art: "wait.webp", mp3: null }
+  { title: "Wait", artist: "The Jacksons", slug: "wait", art: "wait.webp", mp3: null },
+  { title: "On the Edge of the Night", artist: "Skid Row", slug: "on-the-edge-of-the-night", art: "skid-row-on-the-edge-of-the-night.webp", mp3: null }
 ] as const;
 
 function formatCad(cents: number) {
@@ -142,7 +143,7 @@ export function UndercoverHomeTrackShowcase() {
             <span className="text-[#f44339]">UN</span>DERCOVER
           </h2>
           <p className="mt-3 text-[11px] uppercase tracking-[0.19em] text-white sm:text-sm sm:tracking-[0.37em]">The songs that made me</p>
-          <p className="mt-4 text-xs uppercase tracking-[0.12em] text-[#d3ad74]">11 chapters · HD 24-bit / 48 kHz · original artwork</p>
+          <p className="mt-4 text-xs uppercase tracking-[0.12em] text-[#d3ad74]">12 chapters · HD 24-bit / 48 kHz · original artwork</p>
         </div>
         <audio ref={audioRef} preload="none" onEnded={() => setPlaying(null)} className="hidden" aria-label="UNDERCOVER audio preview" />
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-6">
@@ -153,7 +154,7 @@ export function UndercoverHomeTrackShowcase() {
             return (
               <article key={track.slug} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#986b2c]/70 bg-[linear-gradient(160deg,#150e09,#050404_65%)] p-2.5 shadow-[0_14px_35px_rgba(0,0,0,0.38)] sm:p-3">
                 <div className="relative aspect-square overflow-hidden rounded border border-[#a47a48]/25 bg-[#100b0d]">
-                  <Image src={"/undercover/assets/" + track.art} alt={track.title + " artwork"} fill unoptimized sizes="(max-width:640px) 45vw, (max-width:1024px) 30vw, 16vw" className="object-cover" />
+                  <Image src={"/undercover/assets/" + track.art} alt={track.title + " artwork"} fill unoptimized sizes="(max-width:640px) 45vw, (max-width:1024px) 30vw, 16vw" className={track.slug === "on-the-edge-of-the-night" ? "object-contain" : "object-cover"} />
                   <span className="absolute right-1.5 top-1.5 rounded bg-black/70 px-1.5 py-1 text-[9px] font-bold text-[#e7ba75]">{String(index + 1).padStart(2, "0")}</span>
                   {track.mp3 ? (
                     <button type="button" aria-label={(playing === track.slug ? "Pause " : "Play ") + track.title} onClick={() => togglePlay(track.slug, track.mp3!)} className="absolute bottom-2 left-2 grid h-9 w-9 place-items-center rounded-full border border-[#e9b450] bg-black/90 text-[#f4bd55] transition hover:bg-[#e7b75a] hover:text-black">
