@@ -3,7 +3,7 @@ import { LabelApplyPortal } from "@/label/public/apply";
 
 export const metadata: Metadata = {
   title: "Apply to KAMDRIDI Records",
-  description: "Submit music to KAMDRIDI RECORDS for label review."
+  description: "Submit music to KAMDRIDI RECORDS for a private label review."
 };
 
 export default function LabelApplyPage() {
