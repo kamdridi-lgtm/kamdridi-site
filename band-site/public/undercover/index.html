@@ -303,10 +303,12 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
 .uc-radio-meter-mark::after {
   position: absolute;
   bottom: 0;
-  left: var(--uc-tune-position, 7.142857%);
-  width: 1px;
-  height: 8px;
+  left: 50%;
+  width: 2px;
+  height: 9px;
   background: #873216;
+  transform: translateX(-50%) rotate(var(--uc-signal-angle, -55deg));
+  transform-origin: center bottom;
   content: "";
 }
 .uc-radio-tuned {
@@ -457,7 +459,8 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
   white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .uc-radio-scale::after, .uc-radio-meter-mark::after { transition: left 280ms ease-out; }
+  .uc-radio-scale::after { transition: left 280ms ease-out; }
+  .uc-radio-meter-mark::after { transition: transform 120ms ease-out; }
   .uc-radio-knob-marker { transition: transform 280ms ease-out; }
   .uc-radio-volume-marker { transition: transform 100ms ease-out; }
 }
@@ -487,7 +490,7 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
         <button class="uc-radio-knob" type="button" aria-label="Tuning dial" aria-controls="uc-radio-tuned" title="Turn the dial or press to select the next station"><span class="uc-radio-knob-marker" aria-hidden="true"></span></button>
       </div>
       <div class="uc-radio-lower">
-        <div class="uc-radio-meter" aria-hidden="true"><div class="uc-radio-meter-mark"></div><span>TUNING</span></div>
+        <div class="uc-radio-meter" aria-hidden="true"><div class="uc-radio-meter-mark"></div><span>SIGNAL</span></div>
         <div>
           <output class="uc-radio-tuned" id="uc-radio-tuned" aria-live="polite">FM Ehime · 79.7 FM</output>
           <p class="uc-radio-status" id="uc-radio-status">Our Lost Dreams · Broadcast excerpt</p>
@@ -662,6 +665,43 @@ for(const a of document.querySelectorAll('[data-discover]'))a.addEventListener('
   let powered = true;
   let muted = false;
   let graph;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let meterFrame = null;
+  let lastMeterTime = 0;
+  let signal = 0;
+
+  function renderSignal(now) {
+    if (lastMeterTime && now - lastMeterTime < 32) {
+      meterFrame = requestAnimationFrame(renderSignal);
+      return;
+    }
+    const elapsed = lastMeterTime ? Math.min(now - lastMeterTime, 120) : 32;
+    lastMeterTime = now;
+    const { analyser, samples } = graph;
+    analyser.getFloatTimeDomainData(samples);
+    let energy = 0;
+    for (const sample of samples) energy += sample * sample;
+    const db = 10 * Math.log10(Math.max(energy / samples.length, 1e-10));
+    const level = Math.min(1, Math.max(0, (db + 45) / 37));
+    const inertia = level > signal ? 55 : 245;
+    signal += (level - signal) * (1 - Math.exp(-elapsed / inertia));
+    radio.style.setProperty('--uc-signal-angle', (-55 + 110 * signal).toFixed(2) + 'deg');
+    meterFrame = requestAnimationFrame(renderSignal);
+  }
+
+  function startSignal() {
+    if (meterFrame !== null || !graph || reducedMotion.matches || !powered ||
+        audio.paused || audio.ended || audio.readyState < 3) return;
+    meterFrame = requestAnimationFrame(renderSignal);
+  }
+
+  function stopSignal() {
+    if (meterFrame !== null) cancelAnimationFrame(meterFrame);
+    meterFrame = null;
+    lastMeterTime = 0;
+    signal = 0;
+    radio.style.removeProperty('--uc-signal-angle');
+  }
 
   function applySound() {
     const level = volume.valueAsNumber;
@@ -705,7 +745,11 @@ for(const a of document.querySelectorAll('[data-discover]'))a.addEventListener('
     limiter.knee.value = 0;
     limiter.ratio.value = 12;
     source.connect(low).connect(high).connect(gain).connect(limiter).connect(context.destination);
-    graph = { context, bass: low, treble: high, volume: gain };
+    const analyser = context.createAnalyser();
+    analyser.fftSize = 512;
+    source.connect(analyser);
+    graph = { context, bass: low, treble: high, volume: gain, analyser,
+      samples: new Float32Array(analyser.fftSize) };
     audio.volume = 1;
     audio.muted = false;
     applySound();
@@ -747,7 +791,10 @@ for(const a of document.querySelectorAll('[data-discover]'))a.addEventListener('
     power.setAttribute('aria-pressed', String(powered));
     tuner.dataset.power = powered ? 'on' : 'off';
     for (const control of [...arrows, knob, mute, volume, bass, treble]) control.disabled = !powered;
-    if (!powered) audio.pause();
+    if (!powered) {
+      audio.pause();
+      stopSignal();
+    }
     showStation();
     showPlayback();
   });
@@ -779,6 +826,12 @@ for(const a of document.querySelectorAll('[data-discover]'))a.addEventListener('
   });
 
   for (const event of ['play', 'pause', 'ended']) audio.addEventListener(event, showPlayback);
+  audio.addEventListener('playing', startSignal);
+  for (const event of ['pause', 'ended', 'waiting', 'emptied', 'error']) audio.addEventListener(event, stopSignal);
+  reducedMotion.addEventListener?.('change', () => {
+    if (reducedMotion.matches) stopSignal();
+    else startSignal();
+  });
   for (const control of [volume, bass, treble]) control.addEventListener('input', applySound);
   for (const button of arrows) button.addEventListener('click', () => tune(Number(button.dataset.tune)));
 
