@@ -482,8 +482,8 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
       <div class="uc-radio-lower">
         <div class="uc-radio-meter" aria-hidden="true"><div class="uc-radio-meter-mark"></div><span>TUNING</span></div>
         <div>
-          <output class="uc-radio-tuned" id="uc-radio-tuned" aria-live="polite">Rockblog On Air · Online</output>
-          <p class="uc-radio-status" id="uc-radio-status">Broadcast excerpt · 10 seconds.</p>
+          <output class="uc-radio-tuned" id="uc-radio-tuned" aria-live="polite">FM Ehime · 79.7 FM</output>
+          <p class="uc-radio-status" id="uc-radio-status">Our Lost Dreams · Broadcast excerpt</p>
         </div>
       </div>
       <div class="uc-radio-operating">
@@ -523,12 +523,12 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
       <audio class="uc-radio-audio" preload="none"></audio>
     </div>
     <ul class="uc-radio-stations" aria-label="Stations that played Our Lost Dreams">
-        <li><span class="uc-radio-station-name">FM Ehime</span><span class="uc-radio-frequency">79.7 FM</span><span class="uc-radio-location">Matsuyama, Japan</span></li>
+        <li aria-current="true" data-clip="assets/fm-ehime-2026-09-20-transition.mp3"><span class="uc-radio-station-name">FM Ehime</span><span class="uc-radio-frequency">79.7 FM</span><span class="uc-radio-location">Matsuyama, Japan</span></li>
         <li><span class="uc-radio-station-name">Valley FM</span><span class="uc-radio-frequency">89.5 FM</span><span class="uc-radio-location">Canberra, Australia</span></li>
         <li><span class="uc-radio-station-name">Zone Radio</span><span class="uc-radio-frequency">93.3 FM</span><span class="uc-radio-location">Cape Town, South Africa</span></li>
         <li><span class="uc-radio-station-name">Prospect Radio</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">London, England</span></li>
         <li><span class="uc-radio-station-name">Burton Radio</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">Burton upon Trent, England</span></li>
-        <li aria-current="true" data-clip="assets/rockblog-on-air-2026-09-02-clip.mp3"><span class="uc-radio-station-name">Rockblog On Air</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">Germany</span></li>
+        <li data-clip="assets/rockblog-on-air-2026-09-02-transition.mp3"><span class="uc-radio-station-name">Rockblog On Air</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">Germany</span></li>
         <li><span class="uc-radio-station-name">Warrior X Radio</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">United States</span></li>
       </ul>
   </div>
@@ -704,7 +704,7 @@ for(const a of document.querySelectorAll('[data-discover]'))a.addEventListener('
     const frequency = station.querySelector('.uc-radio-frequency').textContent;
     display.textContent = powered ? name + ' · ' + frequency : 'Receiver off';
     status.textContent = !powered ? 'Press Power to switch on.' : station.dataset.clip
-      ? 'Broadcast excerpt · 10 seconds.' : 'Audio clip coming soon.';
+      ? 'Our Lost Dreams · Broadcast excerpt' : 'Audio clip coming soon.';
     play.disabled = !powered || !station.dataset.clip;
     radio.style.setProperty('--uc-tune-position', ((index + .5) / stations.length * 100) + '%');
     radio.style.setProperty('--uc-knob-turn', rotation + 'deg');
