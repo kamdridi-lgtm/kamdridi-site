@@ -321,11 +321,63 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
   content: "";
 }
 .uc-radio-status { margin: 5px 0 0; color: #39261b; font-size: 12px; }
+.uc-radio-operating {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px clamp(12px, 4vw, 40px);
+  margin-top: 10px;
+}
+.uc-radio-volume {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: #261910;
+  font: 800 10px/1.2 Manrope, sans-serif;
+  letter-spacing: .06em;
+}
+.uc-radio-volume-knob {
+  position: relative;
+  width: clamp(44px, 9vw, 59px);
+  aspect-ratio: 1;
+  border: 2px solid #514134;
+  border-radius: 50%;
+  background: conic-gradient(from 32deg, #c5ac8e, #6e5949, #ead7b4, #83735e, #e1ceac, #6c5746, #c5ac8e);
+  box-shadow: inset 0 0 0 3px #5c4737, 0 2px 5px #40291ab8;
+}
+.uc-radio-volume-knob:focus-within { outline: 2px solid #4a230d; outline-offset: 3px; }
+.uc-radio-volume-marker {
+  position: absolute;
+  inset: 10%;
+  transform: rotate(var(--uc-volume-turn, 54deg));
+  pointer-events: none;
+}
+.uc-radio-volume-marker::after {
+  position: absolute;
+  top: 2px;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 10px;
+  background: #ffe2a4;
+  box-shadow: 0 0 5px #ff963c;
+  content: "";
+}
+.uc-radio-volume-knob input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
 .uc-radio-controls {
   display: flex;
   justify-content: center;
   gap: clamp(10px, 3vw, 24px);
-  margin: 12px 0 3px;
+  margin: 0;
 }
 .uc-radio-controls button {
   width: clamp(46px, 14vw, 96px);
@@ -360,6 +412,7 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
 @media (prefers-reduced-motion: no-preference) {
   .uc-radio-scale::after, .uc-radio-meter-mark::after { transition: left 280ms ease-out; }
   .uc-radio-knob-marker { transition: transform 280ms ease-out; }
+  .uc-radio-volume-marker { transition: transform 100ms ease-out; }
 }
 </style>
 </head><body><div id="undercover-moving-stage" aria-hidden="true">
@@ -393,11 +446,21 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
           <p class="uc-radio-status" id="uc-radio-status">Audio clips coming soon.</p>
         </div>
       </div>
-      <div class="uc-radio-controls">
-        <button class="uc-radio-tune-arrow" type="button" data-tune="-1" aria-label="Previous station" aria-controls="uc-radio-tuned">←</button>
-        <button class="uc-radio-play" type="button" aria-label="Play UNDERCOVER Radio" aria-describedby="uc-radio-status" disabled><span aria-hidden="true">▶</span></button>
-        <button class="uc-radio-tune-arrow" type="button" data-tune="1" aria-label="Next station" aria-controls="uc-radio-tuned">→</button>
+      <div class="uc-radio-operating">
+        <div class="uc-radio-controls">
+          <button class="uc-radio-tune-arrow" type="button" data-tune="-1" aria-label="Previous station" aria-controls="uc-radio-tuned">←</button>
+          <button class="uc-radio-play" type="button" aria-label="Play UNDERCOVER Radio" aria-describedby="uc-radio-status" disabled><span aria-hidden="true">▶</span></button>
+          <button class="uc-radio-tune-arrow" type="button" data-tune="1" aria-label="Next station" aria-controls="uc-radio-tuned">→</button>
+        </div>
+        <div class="uc-radio-volume">
+          <div class="uc-radio-volume-knob">
+            <span class="uc-radio-volume-marker" aria-hidden="true"></span>
+            <input type="range" id="uc-radio-volume" aria-labelledby="uc-radio-volume-label" min="0" max="100" value="70">
+          </div>
+          <label for="uc-radio-volume" id="uc-radio-volume-label">VOLUME</label>
+        </div>
       </div>
+      <audio class="uc-radio-audio" preload="none"></audio>
     </div>
     <ul class="uc-radio-stations" aria-label="Stations that played Our Lost Dreams">
         <li aria-current="true"><span class="uc-radio-station-name">FM Ehime</span><span class="uc-radio-frequency">79.7 FM</span><span class="uc-radio-location">Matsuyama, Japan</span></li>
@@ -510,8 +573,21 @@ for(const a of document.querySelectorAll('[data-discover]'))a.addEventListener('
   const radio = document.getElementById('undercover-radio');
   const stations = Array.from(radio.querySelectorAll('.uc-radio-stations li'));
   const display = radio.querySelector('#uc-radio-tuned');
+  const volume = radio.querySelector('#uc-radio-volume');
+  const audio = radio.querySelector('.uc-radio-audio');
   let index = 0;
   let rotation = 0;
+
+  function setVolume() {
+    const level = volume.valueAsNumber;
+    audio.volume = level / 100;
+    audio.muted = level === 0;
+    volume.setAttribute('aria-valuetext', level + '%');
+    radio.style.setProperty('--uc-volume-turn', ((level - 50) * 2.7) + 'deg');
+  }
+
+  volume.addEventListener('input', setVolume);
+  setVolume();
 
   function tune(step) {
     stations[index].removeAttribute('aria-current');
@@ -531,7 +607,7 @@ for(const a of document.querySelectorAll('[data-discover]'))a.addEventListener('
   });
 
   radio.querySelector('.uc-radio-tuner').addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.target === volume || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
     tune(event.key === 'ArrowLeft' ? -1 : 1);
   });
