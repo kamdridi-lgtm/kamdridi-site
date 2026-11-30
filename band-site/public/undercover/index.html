@@ -394,6 +394,46 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
 .uc-radio-tune-arrow:hover { background: #f1d7ad; }
 .uc-radio-tune-arrow:focus-visible { outline: 2px solid #4a230d; outline-offset: 3px; }
 .uc-radio-controls .uc-radio-play:disabled { opacity: .62; }
+.uc-radio-switches { display: flex; gap: 8px; }
+.uc-radio-switch {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 5px 6px;
+  border: 1px solid #5d422d;
+  border-radius: 4px;
+  background: linear-gradient(#e1d1b2, #a48669);
+  box-shadow: 0 2px 3px #412a16a8, inset 0 1px #ffebc5;
+  color: #23190f;
+  font: 800 10px/1.1 Manrope, sans-serif;
+  cursor: pointer;
+}
+.uc-radio-switch::before {
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin: 0 auto 4px;
+  border-radius: 50%;
+  background: #4f3f32;
+  content: "";
+}
+.uc-radio-switch[aria-pressed="true"]::before {
+  background: #da662b;
+  box-shadow: 0 0 5px #ffb75e;
+}
+.uc-radio-switch:focus-visible, .uc-radio-play:focus-visible {
+  outline: 2px solid #4a230d;
+  outline-offset: 3px;
+}
+.uc-radio-knobs { display: flex; gap: clamp(9px, 2.8vw, 22px); }
+.uc-radio-tone-marker { transform: rotate(var(--uc-tone-turn, 0deg)); }
+.uc-radio-tuner[data-power="off"] .uc-radio-dial,
+.uc-radio-tuner[data-power="off"] .uc-radio-meter { filter: brightness(.4); }
+.uc-radio-tuner[data-power="off"] .uc-radio-scale::after,
+.uc-radio-tuner[data-power="off"] .uc-radio-tuned::before { opacity: 0; }
+.uc-radio-tuner button:disabled { cursor: default; }
+.uc-radio-tuner[data-power="off"] .uc-radio-knobs,
+.uc-radio-tuner[data-power="off"] [data-tune] { opacity: .65; }
+.uc-radio-play:enabled { cursor: pointer; }
 .uc-radio-credit {
   margin: 9px 0 0;
   color: #ebd4bd;
@@ -442,33 +482,53 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
       <div class="uc-radio-lower">
         <div class="uc-radio-meter" aria-hidden="true"><div class="uc-radio-meter-mark"></div><span>TUNING</span></div>
         <div>
-          <output class="uc-radio-tuned" id="uc-radio-tuned" aria-live="polite">FM Ehime · 79.7 FM</output>
-          <p class="uc-radio-status" id="uc-radio-status">Audio clips coming soon.</p>
+          <output class="uc-radio-tuned" id="uc-radio-tuned" aria-live="polite">Rockblog On Air · Online</output>
+          <p class="uc-radio-status" id="uc-radio-status">Broadcast excerpt · 10 seconds.</p>
         </div>
       </div>
       <div class="uc-radio-operating">
+        <div class="uc-radio-switches" role="group" aria-label="Receiver switches">
+          <button class="uc-radio-switch" type="button" id="uc-radio-power" aria-pressed="true">POWER</button>
+          <button class="uc-radio-switch" type="button" id="uc-radio-mute" aria-pressed="false">MUTE</button>
+        </div>
         <div class="uc-radio-controls">
           <button class="uc-radio-tune-arrow" type="button" data-tune="-1" aria-label="Previous station" aria-controls="uc-radio-tuned">←</button>
-          <button class="uc-radio-play" type="button" aria-label="Play UNDERCOVER Radio" aria-describedby="uc-radio-status" disabled><span aria-hidden="true">▶</span></button>
+          <button class="uc-radio-play" type="button" aria-label="Play UNDERCOVER Radio" aria-describedby="uc-radio-status" disabled><span aria-hidden="true">▶︎</span></button>
           <button class="uc-radio-tune-arrow" type="button" data-tune="1" aria-label="Next station" aria-controls="uc-radio-tuned">→</button>
         </div>
-        <div class="uc-radio-volume">
+        <div class="uc-radio-knobs">
+          <div class="uc-radio-volume">
           <div class="uc-radio-volume-knob">
             <span class="uc-radio-volume-marker" aria-hidden="true"></span>
             <input type="range" id="uc-radio-volume" aria-labelledby="uc-radio-volume-label" min="0" max="100" value="70">
           </div>
-          <label for="uc-radio-volume" id="uc-radio-volume-label">VOLUME</label>
+            <label for="uc-radio-volume" id="uc-radio-volume-label">VOLUME</label>
+          </div>
+          <div class="uc-radio-volume">
+            <div class="uc-radio-volume-knob">
+              <span class="uc-radio-volume-marker uc-radio-tone-marker" aria-hidden="true"></span>
+              <input type="range" id="uc-radio-bass" aria-labelledby="uc-radio-bass-label" min="-12" max="12" value="0">
+            </div>
+            <label for="uc-radio-bass" id="uc-radio-bass-label">BASS</label>
+          </div>
+          <div class="uc-radio-volume">
+            <div class="uc-radio-volume-knob">
+              <span class="uc-radio-volume-marker uc-radio-tone-marker" aria-hidden="true"></span>
+              <input type="range" id="uc-radio-treble" aria-labelledby="uc-radio-treble-label" min="-12" max="12" value="0">
+            </div>
+            <label for="uc-radio-treble" id="uc-radio-treble-label">TREBLE</label>
+          </div>
         </div>
       </div>
       <audio class="uc-radio-audio" preload="none"></audio>
     </div>
     <ul class="uc-radio-stations" aria-label="Stations that played Our Lost Dreams">
-        <li aria-current="true"><span class="uc-radio-station-name">FM Ehime</span><span class="uc-radio-frequency">79.7 FM</span><span class="uc-radio-location">Matsuyama, Japan</span></li>
+        <li><span class="uc-radio-station-name">FM Ehime</span><span class="uc-radio-frequency">79.7 FM</span><span class="uc-radio-location">Matsuyama, Japan</span></li>
         <li><span class="uc-radio-station-name">Valley FM</span><span class="uc-radio-frequency">89.5 FM</span><span class="uc-radio-location">Canberra, Australia</span></li>
         <li><span class="uc-radio-station-name">Zone Radio</span><span class="uc-radio-frequency">93.3 FM</span><span class="uc-radio-location">Cape Town, South Africa</span></li>
         <li><span class="uc-radio-station-name">Prospect Radio</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">London, England</span></li>
         <li><span class="uc-radio-station-name">Burton Radio</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">Burton upon Trent, England</span></li>
-        <li><span class="uc-radio-station-name">Rockblog On Air</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">Germany</span></li>
+        <li aria-current="true" data-clip="assets/rockblog-on-air-2026-09-02-clip.mp3"><span class="uc-radio-station-name">Rockblog On Air</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">Germany</span></li>
         <li><span class="uc-radio-station-name">Warrior X Radio</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">United States</span></li>
       </ul>
   </div>
@@ -571,46 +631,149 @@ for(const a of document.querySelectorAll('[data-discover]'))a.addEventListener('
 <script id="undercover-radio-tuning">
 (() => {
   const radio = document.getElementById('undercover-radio');
+  const tuner = radio.querySelector('.uc-radio-tuner');
   const stations = Array.from(radio.querySelectorAll('.uc-radio-stations li'));
+  const arrows = Array.from(tuner.querySelectorAll('[data-tune]'));
   const display = radio.querySelector('#uc-radio-tuned');
-  const volume = radio.querySelector('#uc-radio-volume');
-  const audio = radio.querySelector('.uc-radio-audio');
-  let index = 0;
-  let rotation = 0;
+  const status = radio.querySelector('#uc-radio-status');
+  const power = tuner.querySelector('#uc-radio-power');
+  const mute = tuner.querySelector('#uc-radio-mute');
+  const play = tuner.querySelector('.uc-radio-play');
+  const playIcon = play.querySelector('span');
+  const volume = tuner.querySelector('#uc-radio-volume');
+  const bass = tuner.querySelector('#uc-radio-bass');
+  const treble = tuner.querySelector('#uc-radio-treble');
+  const audio = tuner.querySelector('.uc-radio-audio');
+  let index = Math.max(0, stations.findIndex(station => station.hasAttribute('aria-current')));
+  let rotation = index * 36;
+  let powered = true;
+  let muted = false;
+  let graph;
 
-  function setVolume() {
+  function applySound() {
     const level = volume.valueAsNumber;
-    audio.volume = level / 100;
-    audio.muted = level === 0;
-    volume.setAttribute('aria-valuetext', level + '%');
     radio.style.setProperty('--uc-volume-turn', ((level - 50) * 2.7) + 'deg');
+    volume.setAttribute('aria-valuetext', level + '%');
+    for (const control of [bass, treble]) {
+      const gain = control.valueAsNumber;
+      control.parentElement.style.setProperty('--uc-tone-turn', gain * 9 + 'deg');
+      control.setAttribute('aria-valuetext', gain + ' dB');
+    }
+
+    if (graph) {
+      const now = graph.context.currentTime;
+      graph.volume.gain.setTargetAtTime(muted ? 0 : level / 100, now, .015);
+      graph.bass.gain.setTargetAtTime(bass.valueAsNumber, now, .015);
+      graph.treble.gain.setTargetAtTime(treble.valueAsNumber, now, .015);
+    } else {
+      audio.volume = level / 100;
+      audio.muted = muted || level === 0;
+    }
   }
 
-  volume.addEventListener('input', setVolume);
-  setVolume();
+  function connectAudio() {
+    if (graph) return;
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    const context = new AudioContext();
+    const source = context.createMediaElementSource(audio);
+    const low = context.createBiquadFilter();
+    low.type = 'lowshelf';
+    low.frequency.value = 220;
+    const high = context.createBiquadFilter();
+    high.type = 'highshelf';
+    high.frequency.value = 3600;
+    const gain = context.createGain();
+    gain.gain.value = muted ? 0 : volume.valueAsNumber / 100;
+    low.gain.value = bass.valueAsNumber;
+    high.gain.value = treble.valueAsNumber;
+    const limiter = context.createDynamicsCompressor();
+    limiter.threshold.value = -3;
+    limiter.knee.value = 0;
+    limiter.ratio.value = 12;
+    source.connect(low).connect(high).connect(gain).connect(limiter).connect(context.destination);
+    graph = { context, bass: low, treble: high, volume: gain };
+    audio.volume = 1;
+    audio.muted = false;
+    applySound();
+  }
 
-  function tune(step) {
-    stations[index].removeAttribute('aria-current');
-    index = (index + step + stations.length) % stations.length;
-    rotation += step * 36;
+  function showStation() {
     const station = stations[index];
-    station.setAttribute('aria-current', 'true');
     const name = station.querySelector('.uc-radio-station-name').textContent;
     const frequency = station.querySelector('.uc-radio-frequency').textContent;
-    display.textContent = name + ' · ' + frequency;
+    display.textContent = powered ? name + ' · ' + frequency : 'Receiver off';
+    status.textContent = !powered ? 'Press Power to switch on.' : station.dataset.clip
+      ? 'Broadcast excerpt · 10 seconds.' : 'Audio clip coming soon.';
+    play.disabled = !powered || !station.dataset.clip;
     radio.style.setProperty('--uc-tune-position', ((index + .5) / stations.length * 100) + '%');
     radio.style.setProperty('--uc-knob-turn', rotation + 'deg');
   }
 
-  radio.querySelectorAll('[data-tune]').forEach(button => {
-    button.addEventListener('click', () => tune(Number(button.dataset.tune)));
+  function tune(step) {
+    if (!powered) return;
+    stations[index].removeAttribute('aria-current');
+    index = (index + step + stations.length) % stations.length;
+    rotation += step * 36;
+    stations[index].setAttribute('aria-current', 'true');
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+    showStation();
+  }
+
+  function showPlayback() {
+    const playing = !audio.paused;
+    playIcon.textContent = playing ? 'Ⅱ' : '▶︎';
+    play.setAttribute('aria-label', playing ? 'Pause UNDERCOVER Radio' : 'Play UNDERCOVER Radio');
+  }
+
+  power.addEventListener('click', () => {
+    powered = !powered;
+    power.setAttribute('aria-pressed', String(powered));
+    tuner.dataset.power = powered ? 'on' : 'off';
+    for (const control of [...arrows, mute, volume, bass, treble]) control.disabled = !powered;
+    if (!powered) audio.pause();
+    showStation();
   });
 
-  radio.querySelector('.uc-radio-tuner').addEventListener('keydown', event => {
-    if (event.target === volume || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+  mute.addEventListener('click', () => {
+    muted = !muted;
+    mute.setAttribute('aria-pressed', String(muted));
+    applySound();
+  });
+
+  play.addEventListener('click', async () => {
+    const clip = stations[index].dataset.clip;
+    if (!powered || !clip) return;
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+    showStation();
+    try {
+      connectAudio();
+      if (audio.getAttribute('src') !== clip) audio.setAttribute('src', clip);
+      await Promise.all([graph?.context.resume(), audio.play()]);
+    } catch (error) {
+      if (error.name !== 'AbortError' && powered && stations[index].dataset.clip === clip) {
+        audio.pause();
+        status.textContent = 'Could not play this excerpt. Try again.';
+      }
+    }
+  });
+
+  for (const event of ['play', 'pause', 'ended']) audio.addEventListener(event, showPlayback);
+  for (const control of [volume, bass, treble]) control.addEventListener('input', applySound);
+  for (const button of arrows) button.addEventListener('click', () => tune(Number(button.dataset.tune)));
+  tuner.addEventListener('keydown', event => {
+    if (event.target.matches('input[type="range"]') || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
     tune(event.key === 'ArrowLeft' ? -1 : 1);
   });
+  applySound();
+  showStation();
+  showPlayback();
 })();
 </script>
 </body></html>
