@@ -720,10 +720,11 @@ for(const a of document.querySelectorAll('[data-discover]'))a.addEventListener('
     audio.removeAttribute('src');
     audio.load();
     showStation();
+    showPlayback();
   }
 
   function showPlayback() {
-    const playing = !audio.paused;
+    const playing = audio.hasAttribute('src') && !audio.paused && !audio.ended;
     playIcon.textContent = playing ? 'Ⅱ' : '▶︎';
     play.setAttribute('aria-label', playing ? 'Pause UNDERCOVER Radio' : 'Play UNDERCOVER Radio');
   }
@@ -735,6 +736,7 @@ for(const a of document.querySelectorAll('[data-discover]'))a.addEventListener('
     for (const control of [...arrows, mute, volume, bass, treble]) control.disabled = !powered;
     if (!powered) audio.pause();
     showStation();
+    showPlayback();
   });
 
   mute.addEventListener('click', () => {
