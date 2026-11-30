@@ -219,8 +219,9 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
   position: absolute;
   top: 0;
   bottom: -3px;
-  left: 12.5%;
+  left: var(--uc-tune-position, 7.14%);
   width: 2px;
+  transform: translateX(-50%);
   background: #ff7b61;
   box-shadow: 0 0 8px 2px #ff5038b8, 0 0 16px 4px #ff813655;
   content: "";
@@ -234,7 +235,6 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
 }
 @media (max-width: 520px) {
   .uc-radio-stations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .uc-radio-scale::after { left: 25%; }
 }
 .uc-radio-controls {
   display: flex;
@@ -253,6 +253,69 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
   font-size: 16px;
 }
 .uc-radio-status { margin: 0; color: #f3ddbf; font-size: 13px; }
+.uc-radio-tuned {
+  display: block;
+  margin: 2px 0 15px;
+  color: #fff0cc;
+  text-align: center;
+  font: 700 clamp(16px, 4vw, 25px)/1.2 "Barlow Condensed", Impact, sans-serif;
+  letter-spacing: .04em;
+}
+.uc-radio-stations li[aria-current="true"] {
+  color: #fff2d1;
+  text-shadow: 0 0 9px #ffaa506e;
+}
+.uc-radio-tuner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 5vw, 30px);
+  margin-top: 18px;
+}
+.uc-radio-tune-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #9d7859;
+  border-radius: 6px;
+  background: linear-gradient(#3b2c29, #1b1417);
+  color: #ffe4b7;
+  font: 700 20px/1 Manrope, sans-serif;
+  cursor: pointer;
+}
+.uc-radio-tune-arrow:hover { background: #543b2e; }
+.uc-radio-tune-arrow:focus-visible { outline: 2px solid #ffd59b; outline-offset: 3px; }
+.uc-radio-knob {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border: 2px solid #91705a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #886653, #3d302c 57%, #20181a);
+  box-shadow: 0 3px 8px #080609, inset 0 0 0 3px #2b2222;
+}
+.uc-radio-knob-marker {
+  position: absolute;
+  inset: 3px;
+  transform: rotate(var(--uc-knob-turn, 0deg));
+}
+.uc-radio-knob-marker::after {
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 2px;
+  height: 11px;
+  transform: translateX(-50%);
+  background: #ffbb72;
+  box-shadow: 0 0 6px #ff9949a0;
+  content: "";
+}
+@media (prefers-reduced-motion: no-preference) {
+  .uc-radio-scale::after { transition: left 280ms ease-out; }
+  .uc-radio-knob-marker { transition: transform 280ms ease-out; }
+}
 </style>
 </head><body><div id="undercover-moving-stage" aria-hidden="true">
 <video id="uc-stage-ambient" muted autoplay loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="assets/embedded-c2ae675689fbfadd1fbabb85.mp4" type="video/mp4"></video>
@@ -271,8 +334,9 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
     <h2 id="uc-radio-title"><span>UN</span>DERCOVER RADIO</h2>
     <p class="uc-radio-description">Radio voices. Unreleased takes.</p>
     <div class="uc-radio-dial">
+      <output class="uc-radio-tuned" id="uc-radio-tuned" aria-live="polite">FM Ehime · 79.7 FM</output>
       <ul class="uc-radio-stations" aria-label="Stations that played Our Lost Dreams">
-        <li><span class="uc-radio-station-name">FM Ehime</span><span class="uc-radio-frequency">79.7 FM</span><span class="uc-radio-location">Matsuyama, Japan</span></li>
+        <li aria-current="true"><span class="uc-radio-station-name">FM Ehime</span><span class="uc-radio-frequency">79.7 FM</span><span class="uc-radio-location">Matsuyama, Japan</span></li>
         <li><span class="uc-radio-station-name">Prospect Radio</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">London, England</span></li>
         <li><span class="uc-radio-station-name">Burton Radio</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">Burton upon Trent, England</span></li>
         <li><span class="uc-radio-station-name">Zone Radio</span><span class="uc-radio-frequency">93.3 FM</span><span class="uc-radio-location">Cape Town, South Africa</span></li>
@@ -281,6 +345,11 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
         <li><span class="uc-radio-station-name">Warrior X Radio</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">United States</span></li>
       </ul>
       <div class="uc-radio-scale" aria-hidden="true"></div>
+    </div>
+    <div class="uc-radio-tuner" role="group" aria-label="Tune station">
+      <button class="uc-radio-tune-arrow" type="button" data-tune="-1" aria-label="Previous station" aria-controls="uc-radio-tuned">←</button>
+      <div class="uc-radio-knob" aria-hidden="true"><div class="uc-radio-knob-marker"></div></div>
+      <button class="uc-radio-tune-arrow" type="button" data-tune="1" aria-label="Next station" aria-controls="uc-radio-tuned">→</button>
     </div>
     <div class="uc-radio-controls">
       <button class="uc-radio-play" type="button" aria-label="Play UNDERCOVER Radio" aria-describedby="uc-radio-status" disabled><span aria-hidden="true">▶</span></button>
@@ -380,6 +449,38 @@ for(const a of document.querySelectorAll('[data-discover]'))a.addEventListener('
   } else {
     logo.addEventListener('load', illuminate, { once: true });
   }
+})();
+</script>
+<script id="undercover-radio-tuning">
+(() => {
+  const radio = document.getElementById('undercover-radio');
+  const stations = Array.from(radio.querySelectorAll('.uc-radio-stations li'));
+  const display = radio.querySelector('#uc-radio-tuned');
+  let index = 0;
+  let rotation = 0;
+
+  function tune(step) {
+    stations[index].removeAttribute('aria-current');
+    index = (index + step + stations.length) % stations.length;
+    rotation += step * 36;
+    const station = stations[index];
+    station.setAttribute('aria-current', 'true');
+    const name = station.querySelector('.uc-radio-station-name').textContent;
+    const frequency = station.querySelector('.uc-radio-frequency').textContent;
+    display.textContent = name + ' · ' + frequency;
+    radio.style.setProperty('--uc-tune-position', ((index + .5) / stations.length * 100) + '%');
+    radio.style.setProperty('--uc-knob-turn', rotation + 'deg');
+  }
+
+  radio.querySelectorAll('[data-tune]').forEach(button => {
+    button.addEventListener('click', () => tune(Number(button.dataset.tune)));
+  });
+
+  radio.querySelector('.uc-radio-tuner').addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    tune(event.key === 'ArrowLeft' ? -1 : 1);
+  });
 })();
 </script>
 </body></html>
