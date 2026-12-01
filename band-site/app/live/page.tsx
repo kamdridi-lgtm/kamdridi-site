@@ -38,7 +38,7 @@ const tourDates = [
   { date: "SUMMER 2027 · TBA", city: "Location TBA", country: "Switzerland", venue: "TBA · In development" },
   { date: "SUMMER 2027 · TBA", city: "Additional UK cities", country: "United Kingdom", venue: "TBA · In development" },
   { date: "29 OCT 2027 · PROVISIONAL", city: "Whitby", country: "United Kingdom", venue: "KAM DRIDI — HALLOWEEN REVENANT 2027 · The Royal Hotel", festivalLink: "https://whitbyrevenant.com/" },
-  { date: "2027 · TBA", city: "Location TBA", country: "Malaysia", venue: "METALVERSE · Possible host country · Pending confirmation", festivalLink: "https://voxnationlive.com/", festivalLabel: "Promoter website" },
+  { date: "JULY 2027 · PROVISIONAL", city: "Location TBA", country: "Malaysia", venue: "METALVERSE · Possible host country · Pending confirmation", festivalLink: "https://voxnationlive.com/", festivalLabel: "Promoter website" },
   { date: "2027 · TBA", city: "Singapore", country: "Singapore", venue: "METALVERSE · Alternative host country · Pending confirmation", festivalLink: "https://voxnationlive.com/", festivalLabel: "Promoter website" },
 ];
 
