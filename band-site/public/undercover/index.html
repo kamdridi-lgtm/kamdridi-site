@@ -155,13 +155,16 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
 .uc-radio-case {
   position: relative;
   isolation: isolate;
-  padding: clamp(19px, 4vw, 33px) clamp(12px, 3.5vw, 27px);
-  border: 1px solid #5e3b27;
-  border-radius: 8px;
+  padding: clamp(23px, 4.5vw, 37px) clamp(11px, 3.1vw, 24px) clamp(20px, 4vw, 32px);
+  border: solid transparent;
+  border-width: 1px clamp(5px, 1.4vw, 12px);
+  border-radius: 9px;
   background:
-    repeating-linear-gradient(0deg, #1a120b0c 0 1px, #fff6da10 1px 2px, transparent 2px 4px),
-    linear-gradient(116deg, #8d745b, #ddc9a6 21%, #b39c7d 52%, #d9c5a3 72%, #8c6c54);
-  box-shadow: 0 20px 40px #050306b3, inset 0 0 0 2px #e1c5a37d;
+    repeating-linear-gradient(0deg, #3b241418 0 .55px, transparent .55px 2px) padding-box,
+    linear-gradient(109deg, #85715c 0%, #c6ad8b 9%, #dcc3a0 33%, #d4bb96 51%, #c7ad8a 75%, #927657 100%) padding-box,
+    repeating-linear-gradient(94deg, #3b2014 0 1px, #775038 1px 3px, #9c643e 3px 4px, #512a19 4px 7px) border-box;
+  box-shadow: 0 2px 0 #20110b, 0 7px 0 #100b0a, 0 22px 34px #070406c9,
+    inset 0 0 0 1px #f6e4c6, inset 0 0 0 3px #715d48, inset 0 8px 9px #4933226e;
   color: #211711;
 }
 .uc-radio-case::before, .uc-radio-case::after {
@@ -176,8 +179,29 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
   box-shadow: inset 0 1px 0 #d490596e;
   content: "";
 }
-.uc-radio-case::before { top: 0; border-radius: 7px 7px 0 0; }
-.uc-radio-case::after { bottom: 0; border-radius: 0 0 7px 7px; }
+.uc-radio-case::before {
+  top: 0;
+  border-radius: 7px 7px 2px 2px;
+  background:
+    repeating-linear-gradient(108deg, #130d0a 0 2px, transparent 2px 5px) center 42% / 74% 55% no-repeat,
+    linear-gradient(#a68261, #544030 42%, #201810 87%, #a98960);
+}
+.uc-radio-case::after { bottom: 0; height: 5px; border-radius: 0 0 7px 7px; }
+.uc-radio-case .uc-radio-screw {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #533828;
+  border-radius: 50%;
+  background: linear-gradient(52deg, transparent 43%, #442a20 44% 56%, transparent 57%),
+    conic-gradient(from 35deg, #76563e, #ecd2a7, #72503a, #d3af85, #76563e);
+  box-shadow: 0 1px 1px #4d3027, inset 0 0 1px #f6deb5;
+  pointer-events: none;
+}
+.uc-radio-screw:nth-child(1) { top: 15px; left: 6px; }
+.uc-radio-screw:nth-child(2) { top: 15px; right: 6px; }
+.uc-radio-screw:nth-child(3) { bottom: 10px; left: 6px; }
+.uc-radio-screw:nth-child(4) { bottom: 10px; right: 6px; }
 .uc-radio-badge {
   display: inline-block;
   margin: 0 0 10px 2px;
@@ -203,9 +227,10 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
   padding: clamp(10px, 2.5vw, 18px) clamp(6px, 1.8vw, 14px) 10px;
   border: 2px solid #423128;
   border-radius: 6px;
-  background: linear-gradient(165deg, #ffd68f15, transparent 49%),
-    radial-gradient(ellipse at 55% 105%, #7d4519, #2b190e 63%, #170f0b);
-  box-shadow: 0 0 0 1px #edcf9f87, inset 0 1px 9px #090706, inset 0 -2px 7px #e28a3544;
+  background: linear-gradient(168deg, #fde4b526, #fff1d105 28%, transparent 29%),
+    radial-gradient(ellipse at 50% 103%, #85501b, #2a190d 51%, #120c08 83%);
+  box-shadow: 0 0 0 1px #22160e, 0 1px 0 2px #f3d9b49e,
+    inset 0 0 0 3px #1a120d, inset 0 6px 12px #000, inset 0 -4px 8px #e28a3555;
 }
 .uc-radio-ticks {
   display: grid;
@@ -249,7 +274,8 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
   background:
     radial-gradient(circle at center, transparent 65%, #211a16 69%, #332821 73%),
     conic-gradient(from 34deg, #bfa88a, #635041, #eddbb9, #83735e, #e2cfaa, #6e5a4a, #bfa88a);
-  box-shadow: inset 0 0 0 3px #9b8165, inset 0 0 0 6px #2c2520, 0 3px 7px #301b0bc0;
+  box-shadow: inset 0 0 0 2px #bca587, inset 0 0 0 4px #59412e,
+    inset 0 0 9px 5px #170e0b66, 0 3px 0 #39271b, 0 6px 8px #301b0bb8;
 }
 .uc-radio-knob:active:not(:disabled) { cursor: grabbing; }
 .uc-radio-knob:focus-visible { outline: 2px solid #ffe09e; outline-offset: 4px; }
@@ -285,7 +311,8 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
   border: 2px solid #583817;
   border-radius: 3px;
   background: radial-gradient(ellipse at center bottom, #ffe3a2, #d39339);
-  box-shadow: inset 0 0 7px #8c4719aa, 0 0 0 1px #f5d8a0;
+  box-shadow: 0 0 0 1px #26180e, 0 1px 0 2px #f5d8a0a0,
+    inset 0 0 0 2px #45301e, inset 0 4px 8px #5c280fb8, inset 0 -3px 8px #863d1b55;
   color: #2e1c0c;
   text-align: center;
   font: 800 clamp(8px, 2vw, 11px)/1 Manrope, sans-serif;
@@ -294,7 +321,7 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
 .uc-radio-meter-mark {
   position: relative;
   width: clamp(26px, 7vw, 53px);
-  height: 10px;
+  height: 13px;
   border: 1px solid #704520;
   border-width: 1px 0 0;
   border-radius: 50% 50% 0 0;
@@ -305,8 +332,8 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
   bottom: 0;
   left: 50%;
   width: 2px;
-  height: 9px;
-  background: #873216;
+  height: 13px;
+  background: #9a301c;
   transform: translateX(-50%) rotate(var(--uc-signal-angle, -55deg));
   transform-origin: center bottom;
   content: "";
@@ -330,13 +357,41 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
   content: "";
 }
 .uc-radio-status { margin: 5px 0 0; color: #39261b; font-size: 12px; }
+.uc-radio-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.uc-radio-readout > div { min-width: 0; overflow-wrap: anywhere; }
+.uc-radio-stamp {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 3px 6px;
+  border: 3px double #813322;
+  border-radius: 3px 2px 4px 2px;
+  color: #69291c;
+  font: 800 clamp(9px, 2.4vw, 12px)/1.05 Georgia, serif;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-2deg);
+}
+.uc-radio-stamp[hidden] { display: none; }
 .uc-radio-operating {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 8px clamp(12px, 4vw, 40px);
-  margin-top: 10px;
+  gap: 10px clamp(8px, 2vw, 22px);
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #7151388f;
+  box-shadow: inset 0 1px #f6dfbb92;
 }
 .uc-radio-volume {
   display: grid;
@@ -385,11 +440,11 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
 .uc-radio-controls {
   display: flex;
   justify-content: center;
-  gap: clamp(10px, 3vw, 24px);
+  gap: clamp(5px, 1.6vw, 14px);
   margin: 0;
 }
 .uc-radio-controls button {
-  width: clamp(46px, 14vw, 96px);
+  width: clamp(44px, 10.5vw, 76px);
   height: 44px;
   padding: 0;
   border: 1px solid #594332;
@@ -416,6 +471,16 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
   font: 800 10px/1.1 Manrope, sans-serif;
   cursor: pointer;
 }
+.uc-radio-controls button,
+.uc-radio-switch {
+  border-color: #38291e;
+  border-radius: 3px;
+  background: linear-gradient(#e2c8a4 0%, #b19878 54%, #8c7056 100%);
+  box-shadow: 0 0 0 1px #322418, 0 3px 0 #4e3627, 0 5px 6px #50331c9c,
+    inset 0 1px #fff0cf, inset 2px 0 #72523e80, inset -2px 0 #72523e80;
+}
+.uc-radio-controls button:active:enabled,
+.uc-radio-switch:active:enabled { transform: translateY(1px); }
 .uc-radio-switch::before {
   display: block;
   width: 7px;
@@ -434,6 +499,22 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
   outline-offset: 3px;
 }
 .uc-radio-knobs { display: flex; gap: clamp(9px, 2.8vw, 22px); }
+@media (max-width: 759px) {
+  .uc-radio-operating {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+  }
+  .uc-radio-knobs { grid-column: 1 / -1; justify-content: center; padding-top: 4px; }
+  .uc-radio-switch { min-width: 44px; }
+}
+@media (max-width: 330px) {
+  .uc-radio-switches { gap: 5px; }
+  .uc-radio-operating { column-gap: 6px; }
+}
+@media (min-width: 760px) {
+  .uc-radio-knobs { border-left: 1px solid #79594090; padding-left: clamp(12px, 2.4vw, 22px); }
+}
 .uc-radio-tone-marker { transform: rotate(var(--uc-tone-turn, 0deg)); }
 .uc-radio-tuner[data-power="off"] .uc-radio-dial,
 .uc-radio-tuner[data-power="off"] .uc-radio-meter { filter: brightness(.4); }
@@ -480,6 +561,8 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
 <section class="uc-radio" id="undercover-radio" aria-labelledby="uc-radio-title">
   <h2 id="uc-radio-title"><span>UN</span>DERCOVER RADIO</h2>
   <div class="uc-radio-case">
+    <span class="uc-radio-screw" aria-hidden="true"></span><span class="uc-radio-screw" aria-hidden="true"></span>
+    <span class="uc-radio-screw" aria-hidden="true"></span><span class="uc-radio-screw" aria-hidden="true"></span>
     <span class="uc-radio-badge">ZENITH</span>
     <div class="uc-radio-tuner" role="group" aria-label="Tune station">
       <div class="uc-radio-tuning-row">
@@ -491,9 +574,12 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
       </div>
       <div class="uc-radio-lower">
         <div class="uc-radio-meter" aria-hidden="true"><div class="uc-radio-meter-mark"></div><span>SIGNAL</span></div>
-        <div>
-          <output class="uc-radio-tuned" id="uc-radio-tuned" aria-live="polite">FM Ehime · 79.7 FM</output>
-          <p class="uc-radio-status" id="uc-radio-status">Our Lost Dreams · Broadcast excerpt</p>
+        <div class="uc-radio-readout">
+          <div>
+            <output class="uc-radio-tuned" id="uc-radio-tuned" aria-live="polite">FM Ehime · 79.7 FM</output>
+            <p class="uc-radio-status" id="uc-radio-status">Our Lost Dreams · Broadcast excerpt</p>
+          </div>
+          <span class="uc-radio-stamp" id="uc-radio-stamp"><span>Japan</span><time datetime="2026-09-20">20 SEP 2026</time></span>
         </div>
       </div>
       <div class="uc-radio-operating">
@@ -533,13 +619,13 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
       <audio class="uc-radio-audio" preload="none"></audio>
     </div>
     <ul class="uc-radio-stations" aria-label="Stations that played Our Lost Dreams">
-        <li aria-current="true" data-clip="assets/fm-ehime-2026-09-20-level-matched.mp3"><span class="uc-radio-station-name">FM Ehime</span><span class="uc-radio-frequency">79.7 FM</span><span class="uc-radio-location">Matsuyama, Japan</span></li>
-        <li><span class="uc-radio-station-name">Valley FM</span><span class="uc-radio-frequency">89.5 FM</span><span class="uc-radio-location">Canberra, Australia</span></li>
-        <li><span class="uc-radio-station-name">Zone Radio</span><span class="uc-radio-frequency">93.3 FM</span><span class="uc-radio-location">Cape Town, South Africa</span></li>
-        <li><span class="uc-radio-station-name">Prospect Radio</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">London, England</span></li>
-        <li data-clip="assets/burton-radio-2026-09-25-level-matched.mp3"><span class="uc-radio-station-name">Burton Radio</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">Burton upon Trent, England</span></li>
-        <li data-clip="assets/rockblog-on-air-2026-09-02-static.mp3"><span class="uc-radio-station-name">Rockblog On Air</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">Germany</span></li>
-        <li><span class="uc-radio-station-name">Warrior X Radio</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">United States</span></li>
+        <li data-country="Japan" data-air-date="2026-09-20" data-air-label="20 SEP 2026" aria-current="true" data-clip="assets/fm-ehime-2026-09-20-level-matched.mp3"><span class="uc-radio-station-name">FM Ehime</span><span class="uc-radio-frequency">79.7 FM</span><span class="uc-radio-location">Matsuyama, Japan</span></li>
+        <li data-country="Australia"><span class="uc-radio-station-name">Valley FM</span><span class="uc-radio-frequency">89.5 FM</span><span class="uc-radio-location">Canberra, Australia</span></li>
+        <li data-country="South Africa"><span class="uc-radio-station-name">Zone Radio</span><span class="uc-radio-frequency">93.3 FM</span><span class="uc-radio-location">Cape Town, South Africa</span></li>
+        <li data-country="England"><span class="uc-radio-station-name">Prospect Radio</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">London, England</span></li>
+        <li data-country="England" data-clip="assets/burton-radio-2026-09-25-level-matched.mp3"><span class="uc-radio-station-name">Burton Radio</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">Burton upon Trent, England</span></li>
+        <li data-country="Germany" data-air-date="2026-09-02" data-air-label="02 SEP 2026" data-clip="assets/rockblog-on-air-2026-09-02-static.mp3"><span class="uc-radio-station-name">Rockblog On Air</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">Germany</span></li>
+        <li data-country="United States"><span class="uc-radio-station-name">Warrior X Radio</span><span class="uc-radio-frequency">Online</span><span class="uc-radio-location">United States</span></li>
       </ul>
   </div>
   <p class="uc-radio-credit">Independent design tribute to vintage Zenith receivers.</p>
@@ -649,6 +735,9 @@ for(const a of document.querySelectorAll('[data-discover]'))a.addEventListener('
   const knob = tuner.querySelector('.uc-radio-knob');
   const display = radio.querySelector('#uc-radio-tuned');
   const status = radio.querySelector('#uc-radio-status');
+  const stamp = radio.querySelector('#uc-radio-stamp');
+  const stampCountry = stamp.querySelector('span');
+  const stampDate = stamp.querySelector('time');
   const power = tuner.querySelector('#uc-radio-power');
   const mute = tuner.querySelector('#uc-radio-mute');
   const play = tuner.querySelector('.uc-radio-play');
@@ -760,6 +849,12 @@ for(const a of document.querySelectorAll('[data-discover]'))a.addEventListener('
     const name = station.querySelector('.uc-radio-station-name').textContent;
     const frequency = station.querySelector('.uc-radio-frequency').textContent;
     display.textContent = powered ? name + ' · ' + frequency : 'Receiver off';
+    stamp.hidden = !powered;
+    stampCountry.textContent = station.dataset.country;
+    stampDate.hidden = !station.dataset.airDate;
+    if (station.dataset.airDate) stampDate.dateTime = station.dataset.airDate;
+    else stampDate.removeAttribute('datetime');
+    stampDate.textContent = station.dataset.airLabel || '';
     status.textContent = !powered ? 'Press Power to switch on.' : station.dataset.clip
       ? 'Our Lost Dreams · Broadcast excerpt' : 'Audio clip coming soon.';
     play.disabled = !powered || !station.dataset.clip;
