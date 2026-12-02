@@ -783,8 +783,8 @@ document.getElementById('openEurope').addEventListener('click',()=>open(0));docu
     const centerX = (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth;
     const centerY = (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight;
     const scale = Math.min(
-      Math.max(1, viewport.clientWidth - 24) / image.naturalWidth,
-      Math.max(1, viewport.clientHeight - 24) / image.naturalHeight
+      Math.max(1, viewport.offsetWidth - 24) / image.naturalWidth,
+      Math.max(1, viewport.offsetHeight - 24) / image.naturalHeight
     ) * levels[step];
     image.style.width = Math.floor(image.naturalWidth * scale) + 'px';
     image.style.height = Math.floor(image.naturalHeight * scale) + 'px';
@@ -793,10 +793,13 @@ document.getElementById('openEurope').addEventListener('click',()=>open(0));docu
   }
 
   function setZoom(next) {
+    const focusedControl = document.activeElement;
     step = Math.max(0, Math.min(next, levels.length - 1));
     zoomOut.disabled = step === 0;
     fit.disabled = step === 0;
     zoomIn.disabled = step === levels.length - 1;
+    if (focusedControl === zoomIn && zoomIn.disabled) zoomOut.focus();
+    if ((focusedControl === zoomOut || focusedControl === fit) && step === 0) zoomIn.focus();
     sizePoster();
   }
 
