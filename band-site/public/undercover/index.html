@@ -136,6 +136,87 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
   }
 }
 </style>
+<style id="undercover-poster-style">
+.modalVisual .uc-poster-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: zoom-in;
+}
+.uc-poster-trigger::after {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #d8b99099;
+  border-radius: 50%;
+  background: #140d13e8;
+  color: #f9e4c8;
+  font: 500 26px/1 system-ui, sans-serif;
+  content: "+";
+}
+.uc-poster-trigger:focus-visible, .uc-poster-viewer :focus-visible {
+  outline: 2px solid #ffcc8d;
+  outline-offset: 2px;
+}
+.uc-poster-viewer {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #110d12;
+  color: #f8e7d1;
+}
+.uc-poster-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.uc-poster-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
+  border-bottom: 1px solid #685443;
+  background: #1b131b;
+}
+.uc-poster-toolbar h2 { flex: 1 1 125px; margin: 0; font: 700 17px/1.2 system-ui, sans-serif; }
+.uc-poster-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.uc-poster-buttons button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 9px;
+  border: 1px solid #a08465;
+  border-radius: 5px;
+  background: #221720;
+  color: #f8e7d1;
+  font: 700 15px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.uc-poster-buttons button:disabled { opacity: .45; cursor: default; }
+.uc-poster-viewport { overflow: auto; overscroll-behavior: contain; }
+.uc-poster-stage {
+  display: flex;
+  box-sizing: border-box;
+  min-width: 100%;
+  min-height: 100%;
+  width: max-content;
+  padding: 12px;
+}
+.uc-poster-image { display: block; flex: none; max-width: none; object-fit: contain; margin: auto; }
+</style>
 <style id="undercover-radio-style">
 .uc-radio {
   position: relative;
@@ -631,7 +712,7 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
   <p class="uc-radio-credit">Independent design tribute to vintage Zenith receivers.</p>
 </section>
 </main><footer class="footer"><span>© KAM DRIDI · UNDERCOVER · OFFICIAL MUSIC ARCHIVE</span></footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1"><div class="modalBar"><div class="eyebrow" id="modalChapter">UNDERCOVER</div><button class="modalClose" id="closeModal">✕ CLOSE</button></div><div class="modalInner"><div class="modalVisual"><span id="modalArt">NEVER<br>GOODBYE</span></div><div><div class="eyebrow" id="modalOrigin">EUROPE · COVERED BY KAM DRIDI</div><h3 id="modalTitle">Never Gonna Say Goodbye</h3><p id="modalText"></p><div class="detail"><span>Original artist</span><b id="modalArtist"></b></div><div class="detail"><span>Album</span><b>UNDERCOVER</b></div><div class="detail"><span>Behind the song</span><b id="modalMemory"></b></div><section class="uc-listening-room" id="uc-listening-room" hidden aria-label="Private chapter listening room">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1"><div class="modalBar"><div class="eyebrow" id="modalChapter">UNDERCOVER</div><button class="modalClose" id="closeModal">✕ CLOSE</button></div><div class="modalInner"><div class="modalVisual"><button class="uc-poster-trigger" id="modalArt" type="button" aria-label="View poster full screen" aria-haspopup="dialog">NEVER<br>GOODBYE</button></div><div><div class="eyebrow" id="modalOrigin">EUROPE · COVERED BY KAM DRIDI</div><h3 id="modalTitle">Never Gonna Say Goodbye</h3><p id="modalText"></p><div class="detail"><span>Original artist</span><b id="modalArtist"></b></div><div class="detail"><span>Album</span><b>UNDERCOVER</b></div><div class="detail"><span>Behind the song</span><b id="modalMemory"></b></div><section class="uc-listening-room" id="uc-listening-room" hidden aria-label="Private chapter listening room">
  <div class="eyebrow">UNDERCOVER LISTENING ROOM</div>
  <div class="uc-room-tag">HIGH QUALITY MP3 · 320 KBPS · STREAMING NOW</div>
  <p id="uc-track-description">Listen to the full-length KAM DRIDI performance in MP3 at 320 kbps.</p>
@@ -644,6 +725,20 @@ nav{background:rgba(11,6,12,.59)!important;backdrop-filter:blur(4px)!important}
  <div class="uc-discovery-links"><a href="https://kamdridi.com/our-lost-dreams" target="_blank" rel="noopener noreferrer" data-discover="our-lost-dreams">OUR LOST DREAMS <span>↗</span></a><a href="https://kamdridi.com/music" target="_blank" rel="noopener noreferrer" data-discover="original-catalog">EXPLORE ORIGINAL MUSIC <span>↗</span></a></div>
  </section>
 <p class="modalSmall">Seven MP3 listening versions are available. High-resolution masters are not hosted publicly. Sign of the Times, Hearts on Fire, Candy in Your Hands, Wait, On the Edge of the Night, Steve Clark and Eyes Like Twins are in preparation.</p><section class="uc-hd-purchase" id="uc-hd-purchase" hidden aria-label="HD purchase"><button type="button" disabled aria-describedby="uc-hd-status">Buy HD</button><small id="uc-hd-status">WAV / FLAC · Coming soon</small></section></div></div></div>
+<dialog class="uc-poster-viewer" id="uc-poster-viewer" aria-labelledby="uc-poster-title">
+  <div class="uc-poster-toolbar">
+    <h2 id="uc-poster-title">Chapter poster</h2>
+    <div class="uc-poster-buttons">
+      <button id="uc-poster-out" type="button" aria-label="Zoom out" disabled>−</button>
+      <button id="uc-poster-fit" type="button" aria-label="Fit poster to screen">Fit</button>
+      <button id="uc-poster-in" type="button" aria-label="Zoom in">+</button>
+      <button id="uc-poster-close" type="button" aria-label="Close full-screen poster" autofocus>Close</button>
+    </div>
+  </div>
+  <div class="uc-poster-viewport" id="uc-poster-viewport" role="region" aria-label="Scrollable poster" tabindex="0">
+    <div class="uc-poster-stage"><img class="uc-poster-image" id="uc-poster-image" alt=""></div>
+  </div>
+</dialog>
 <script>
 const europeArtwork='assets/embedded-6c76cda1bf9823d541ab8e93.webp';
 const tracks=[
@@ -668,7 +763,66 @@ const hasAudio=(i===0 || i===1 || i===2 || i===3 || i===4 || i===5 || i===6);roo
 if(hasAudio){const source=i===0?'/undercover/media/europe.mp3':i===1?'/undercover/media/bon-jovi.mp3':i===2?'/undercover/media/def-leppard.mp3':i===3?'/undercover/media/warrant.mp3':i===4?'/undercover/media/high-wire.mp3':i===5?'/undercover/media/remember-tomorrow.mp3':'/undercover/media/goldorak.mp3';if(audio.getAttribute('src')!==source){audio.setAttribute('src',source);audio.load();}audio.dataset.track=i===0?'never-gonna-say-goodbye':i===1?'deep-cuts-the-night':i===2?'heat-street':i===3?'only-a-man':i===4?'high-wire':i===5?'remember-tomorrow':'goldorak';document.getElementById('uc-track-description').textContent=x.t+' — KAM DRIDI’s interpretation. Full-length MP3 streaming at 320 kbps.';document.getElementById('uc-play-state').textContent='A qualified listen is recorded after 30 seconds of actual playback.';}
 modal.classList.add('show');document.body.style.overflow='hidden';modal.scrollTop=0;document.getElementById('closeModal').focus()}
 function close(){const player=document.getElementById('uc-chapter-player');if(player)player.pause();modal.classList.remove('show');document.body.style.overflow='';if(last)last.focus()}
-document.getElementById('openEurope').addEventListener('click',()=>open(0));document.getElementById('closeModal').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('show'))close()});modal.addEventListener('click',e=>{if(e.target===modal)close()});
+document.getElementById('openEurope').addEventListener('click',()=>open(0));document.getElementById('closeModal').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('uc-poster-viewer').open&&modal.classList.contains('show'))close()});modal.addEventListener('click',e=>{if(e.target===modal)close()});
+</script><script id="undercover-poster-viewer">
+(() => {
+  const trigger = document.getElementById('modalArt');
+  const chapter = document.getElementById('modal');
+  const viewer = document.getElementById('uc-poster-viewer');
+  const viewport = document.getElementById('uc-poster-viewport');
+  const image = document.getElementById('uc-poster-image');
+  const zoomIn = document.getElementById('uc-poster-in');
+  const zoomOut = document.getElementById('uc-poster-out');
+  const fit = document.getElementById('uc-poster-fit');
+  const levels = [1, 1.5, 2, 3];
+  let step = 0;
+  let chapterScroll = 0;
+
+  function sizePoster() {
+    if (!viewer.open || !image.naturalWidth || !image.naturalHeight) return;
+    const centerX = (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth;
+    const centerY = (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight;
+    const scale = Math.min(
+      Math.max(1, viewport.clientWidth - 24) / image.naturalWidth,
+      Math.max(1, viewport.clientHeight - 24) / image.naturalHeight
+    ) * levels[step];
+    image.style.width = Math.floor(image.naturalWidth * scale) + 'px';
+    image.style.height = Math.floor(image.naturalHeight * scale) + 'px';
+    viewport.scrollLeft = step ? centerX * viewport.scrollWidth - viewport.clientWidth / 2 : 0;
+    viewport.scrollTop = step ? centerY * viewport.scrollHeight - viewport.clientHeight / 2 : 0;
+  }
+
+  function setZoom(next) {
+    step = Math.max(0, Math.min(next, levels.length - 1));
+    zoomOut.disabled = step === 0;
+    fit.disabled = step === 0;
+    zoomIn.disabled = step === levels.length - 1;
+    sizePoster();
+  }
+
+  trigger.addEventListener('click', () => {
+    const poster = trigger.querySelector('img');
+    if (!poster || viewer.open) return;
+    chapterScroll = chapter.scrollTop;
+    document.getElementById('uc-poster-title').textContent = document.getElementById('modalTitle').textContent;
+    image.alt = poster.alt;
+    image.style.removeProperty('width');
+    image.style.removeProperty('height');
+    image.src = poster.currentSrc || poster.src;
+    viewer.showModal();
+    setZoom(0);
+  });
+  image.addEventListener('load', sizePoster);
+  window.addEventListener('resize', sizePoster);
+  zoomIn.addEventListener('click', () => setZoom(step + 1));
+  zoomOut.addEventListener('click', () => setZoom(step - 1));
+  fit.addEventListener('click', () => setZoom(0));
+  document.getElementById('uc-poster-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('close', () => {
+    trigger.focus({preventScroll: true});
+    chapter.scrollTop = chapterScroll;
+  });
+})();
 </script><script id="uc-video-controls-script">(function(){
 const video=document.getElementById('uc-stage-video');
 const btn=document.getElementById('uc-video-controls');
