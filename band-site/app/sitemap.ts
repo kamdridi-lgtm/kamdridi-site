@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tour",
     "/live",
     "/store",
+    "/buy",
     "/contact",
     "/fan-club",
     "/games",
