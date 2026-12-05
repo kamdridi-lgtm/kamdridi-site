@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/press",
     "/our-lost-dreams",
     "/music",
+    "/buy",
     "/releases",
     "/roster",
     "/releases/salieris-hands",
