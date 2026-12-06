@@ -2612,3 +2612,18 @@ textarea:focus {
     100% { opacity: 0; filter: none; transform: none; }
   }
 }
+
+/* Homepage Italian press feature — scoped to the former ACT II card */
+.home-cinematic-intro.actii-promo-intro.italian-press-promo {
+  width: min(360px, calc(100vw - 52px), calc(100dvh - 200px));
+  animation: none;
+  opacity: 1;
+}
+.italian-press-card { pointer-events: auto; background: #f7f5ef; color: #171717; border: 1px solid #b7b4ad; border-radius: 8px; overflow: hidden; box-shadow: 0 12px 36px #0009; }
+.italian-press-cover { display: block; }
+.italian-press-cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.italian-press-source { display: block; padding: 10px 6px; text-align: center; font: 600 12px/1.3 Arial, sans-serif; color: #171717; background: #fff; text-decoration: underline; }
+.italian-press-card a:focus-visible { outline: 3px solid #c41119; outline-offset: -3px; }
+@media (max-width: 700px) {
+  .home-cinematic-intro.actii-promo-intro.italian-press-promo { width: min(250px, calc(100vw - 40px), calc(100dvh - 170px)); }
+}
