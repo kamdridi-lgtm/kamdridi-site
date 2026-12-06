@@ -767,6 +767,10 @@ if(hasAudio){const source=i===0?'/undercover/media/europe.mp3':i===1?'/undercove
 modal.classList.add('show');document.body.style.overflow='hidden';modal.scrollTop=0;document.getElementById('closeModal').focus()}
 function close(){const player=document.getElementById('uc-chapter-player');if(player)player.pause();modal.classList.remove('show');document.body.style.overflow='';if(last)last.focus()}
 document.getElementById('openEurope').addEventListener('click',()=>open(0));document.getElementById('closeModal').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('uc-poster-viewer').open&&modal.classList.contains('show'))close()});modal.addEventListener('click',e=>{if(e.target===modal)close()});
+// Campaign deep links: open a chapter, never autoplay audio.
+const ucRequestedChapter=new URLSearchParams(window.location.search).get('track');
+if(ucRequestedChapter){const ucSlug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const ucIndex=tracks.findIndex(t=>ucSlug(t.t)===ucRequestedChapter);if(ucIndex>=0)window.addEventListener('load',()=>open(ucIndex),{once:true});}
+
 </script><script id="undercover-poster-viewer">
 (() => {
   const trigger = document.getElementById('modalArt');
