@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, EB_Garamond } from "next/font/google";
+import localFont from "next/font/local";
 import {
   AudioGuidePlayer,
   LostRequiemHero,
@@ -12,15 +12,17 @@ import {
 } from "@/components/lost-requiem";
 import styles from "@/components/lost-requiem/lost-requiem.module.css";
 
-const displayFont = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const displayFont = localFont({
+  src: "./fonts/cormorant-garamond.woff2",
+  weight: "400 600",
+  display: "swap",
   variable: "--lr-display-font"
 });
 
-const bodyFont = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const bodyFont = localFont({
+  src: "./fonts/eb-garamond.woff2",
+  weight: "400 600",
+  display: "swap",
   variable: "--lr-body-font"
 });
 
