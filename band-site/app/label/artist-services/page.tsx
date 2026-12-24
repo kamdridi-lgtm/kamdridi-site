@@ -118,6 +118,7 @@ export default function ArtistServicesPage() {
           <div className="mt-9 flex flex-wrap justify-center gap-4">
             <ActionLink href={artistServicesHref} primary>Request Artist Services</ActionLink>
             <ActionLink href="/submit">Submit Your Music</ActionLink>
+            <ActionLink href="/creative-services">Cover Art &amp; Teasers</ActionLink>
           </div>
           <p className="mt-6 text-sm font-semibold uppercase tracking-[0.18em] text-stone-400">
             No fake promises. No shortcuts. Just serious creative direction, structure, and strategy.
