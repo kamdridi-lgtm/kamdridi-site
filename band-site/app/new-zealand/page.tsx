@@ -19,6 +19,20 @@ const organisations = [
 export default function NewZealandLivePage() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#08070d] text-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "MusicEvent",
+        "@id": "https://kamdridi.com/new-zealand#wellington-show",
+        name: "KAM DRIDI — Live in Wellington",
+        url: "https://kamdridi.com/new-zealand",
+        startDate: "2027-03-02T19:30:00+13:00",
+        endDate: "2027-03-02T20:30:00+13:00",
+        eventStatus: "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        performer: { "@type": "MusicGroup", "@id": "https://kamdridi.com/#artist", name: "KAM DRIDI" },
+        location: { "@type": "Place", name: "The Fringe Bar", address: { "@type": "PostalAddress", streetAddress: "26–32 Allen Street", addressLocality: "Wellington", addressCountry: "NZ" } },
+        image: ["https://kamdridi.com/nz/kamdridi-wellington-2027-poster.png"]
+      }) }} />
       {/* The Moroccan concert image is the hero: do not cover it with the Wellington poster. */}
       <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#09080e]">
         <div className="pointer-events-none absolute inset-0 bg-[url('/nz/wellington-live-header-crowd-hd.png')] bg-cover bg-[63%_center] md:bg-center" aria-hidden="true" />
