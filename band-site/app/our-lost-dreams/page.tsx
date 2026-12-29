@@ -5,10 +5,10 @@ export const metadata: Metadata = {
   title: "OUR LOST DREAMS — Official Song & Radio Hub",
   alternates: { canonical: "https://kamdridi.com/our-lost-dreams" },
   description:
-    "Listen to the new artist-vocal version of OUR LOST DREAMS by KAM DRIDI, from his first album.",
+    "Listen to OUR LOST DREAMS by KAM DRIDI.",
 };
 
-const vocalMp3 = "/audio/radio/our-lost-dreams-kam-dridi-vocal.mp3";
+const songMp3 = "/audio/radio/our-lost-dreams.mp3";
 const contactHref =
   "mailto:kamdridi@hotmail.com?subject=OUR%20LOST%20DREAMS%20-%20KAM%20DRIDI";
 
@@ -84,7 +84,7 @@ export default function OurLostDreamsPage() {
             OUR LOST DREAMS.
           </p>
           <p className="mt-4 max-w-3xl text-sm uppercase tracking-[0.2em] text-stone-300">
-            One song. A new recording, with KAM DRIDI on lead vocals.
+            OUR LOST DREAMS · KAM DRIDI
           </p>
         </div>
       </section>
@@ -92,18 +92,17 @@ export default function OurLostDreamsPage() {
       <section className="mx-auto grid max-w-6xl gap-6 px-5 py-12 lg:grid-cols-[1.35fr_0.65fr]">
         <article className="rounded-[2rem] border border-red-900/45 bg-[radial-gradient(circle_at_10%_0%,rgba(220,38,38,0.10),transparent_34%),rgba(12,9,9,0.86)] p-6 shadow-[0_30px_100px_rgba(0,0,0,0.38)] md:p-9">
           <p className="text-[10px] font-black uppercase tracking-[0.34em] text-red-500">
-            New KAM DRIDI Vocal Version · 3:42
+            OUR LOST DREAMS · 3:42
           </p>
           <h2 className="mt-4 text-3xl font-black uppercase tracking-[0.05em] md:text-4xl">
             From the First Album
           </h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-stone-300">
-            Emotional cinematic melodic hard rock / crossover. This is the new recording of OUR LOST DREAMS,
-            featuring KAM DRIDI’s own lead vocals.
+            Cinematic melodic hard rock by KAM DRIDI.
           </p>
 
           <audio className="mt-8 w-full" controls preload="metadata">
-            <source src={vocalMp3} type="audio/mpeg" />
+            <source src={songMp3} type="audio/mpeg" />
             Your browser does not support the audio element.
           </audio>
 
@@ -113,9 +112,8 @@ export default function OurLostDreamsPage() {
           </div>
 
           <div className="mt-7 rounded-2xl border border-white/10 bg-black/30 p-5 text-sm leading-7 text-stone-300">
-            <p className="font-bold text-white">Recording details:</p>
-            <p className="mt-2">Web audio: 320 kbps · 48 kHz · stereo</p>
-            <p>Source master: 24-bit · 48 kHz · stereo WAV</p>
+            <p className="font-bold text-white">OUR LOST DREAMS</p>
+            <p className="mt-2">KAM DRIDI · 3:42</p>
           </div>
         </article>
 
