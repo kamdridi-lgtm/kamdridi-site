@@ -60,6 +60,12 @@ export default function MusicPage() {
                 The official music hub for KAM DRIDI with embedded video, gallery imagery, release
                 history, and the visual world around the album.
               </p>
+              <a
+                href="/our-lost-dreams"
+                className="mt-8 inline-flex min-h-12 items-center justify-center rounded-md border border-[#f4c66a] bg-[#f4c66a] px-5 py-3 text-center text-sm font-semibold uppercase tracking-[0.08em] text-[#16120b] transition-colors hover:bg-[#ffe3a2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f4c66a]"
+              >
+                LISTEN TO OUR LOST DREAMS
+              </a>
             </div>
           </Section>
         </div>
