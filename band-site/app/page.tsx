@@ -342,6 +342,32 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section id="final-countdown-2027" aria-label="New Year 2027 — The Final Countdown" className="relative z-10 border-b border-[#a86225]/20 px-4 py-6 sm:px-6 sm:py-8">
+          <a
+            href="https://youtu.be/8MskbdQ6qVQ"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Listen to the full song Time Has Come on YouTube"
+            className="group mx-auto grid max-w-[1200px] overflow-hidden rounded-2xl border border-[#f4c66a]/35 bg-black/75 transition hover:border-[#f4c66a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f4c66a] md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-center"
+          >
+            <Image
+              src="/undercover/assets/final-countdown-2027-approved.gif"
+              alt="The Final Countdown — New Year 2027"
+              width={640}
+              height={360}
+              unoptimized
+              loading="lazy"
+              className="block h-auto w-full object-contain motion-reduce:hidden"
+            />
+            <div className="px-5 py-6 text-center md:px-8 md:text-left">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#f4c66a] sm:text-xs">The Final Countdown · New Year 2027</p>
+              <h2 className="mt-3 font-display text-2xl uppercase tracking-[0.08em] text-white sm:text-4xl">Time Has Come</h2>
+              <p className="mt-2 text-sm text-stone-300">Europe · Reimagined by KAM DRIDI</p>
+              <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#f4c66a] transition group-hover:text-white">Listen to the full song <ArrowRight aria-hidden="true" className="h-5 w-5" /></span>
+            </div>
+          </a>
+        </section>
+
         {/* UNDERCOVER featured first: before the existing ECHOES direct-sales section. */}
         <UndercoverHomeFeatureBanner />
 
