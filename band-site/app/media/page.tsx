@@ -90,6 +90,38 @@ export default function MediaPage() {
         </div>
       </Section>
 
+      <Section id="columbo-final-cut" className="scroll-mt-24">
+        <SectionHeading
+          eyebrow="KAM DRIDI Production · Fan Cinema"
+          title="Columbo — Final Cut"
+          description="Episode 2 of Columbo — Parallel Reality. New fictional mystery premieres January 3, 2027."
+        />
+        <div className="mt-10 grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
+          <GlassCard className="overflow-hidden p-0">
+            <div className="mx-auto aspect-[9/16] max-w-sm">
+              <iframe
+                className="h-full w-full rounded-xl"
+                src="https://www.youtube.com/embed/H1ZT7mcawwg"
+                title="Columbo — Final Cut | January 3, 2027 preview"
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+          </GlassCard>
+          <GlassCard className="flex flex-col justify-center">
+            <p className="text-xs uppercase tracking-[0.35em] text-[#f4c66a]">Season 1 · Episode 2 · January 3, 2027</p>
+            <h2 className="mt-4 font-display text-4xl uppercase tracking-[0.08em] text-white">His most difficult case yet.</h2>
+            <p className="mt-5 text-sm leading-8 text-stone-400">An imagined case in the spirit of the classic detective series. Discover the new preview and watch the first mystery, A Matter of Provenance, ahead of the next episode.</p>
+            <p className="mt-4 text-sm leading-7 text-stone-400">Independent, unofficial fan-made fiction. The original series and its actors are not affiliated with this project.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="https://www.youtube.com/@ColumboParallelRealityFan" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#f4c66a] px-6 py-3 text-sm uppercase tracking-[0.2em] text-black transition hover:bg-[#ffd989]">Follow the Columbo series</a>
+              <a href="https://youtu.be/PtQPblCl4Bw" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm uppercase tracking-[0.2em] text-white transition hover:border-[#f4c66a]/60 hover:text-[#f4c66a]">Watch episode 1</a>
+            </div>
+          </GlassCard>
+        </div>
+      </Section>
+
       <Section id="press-stills">
         <SectionHeading
           eyebrow="Approved Stills"
